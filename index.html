@@ -141,7 +141,8 @@ const PRAYER_LOC_KEY='adel-taskflow-prayer-location-v1';
 let prayerCoords=null,prayerData=null,prayerRefreshTimer=null;
 const prayerNames=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
 function localDateParam(date){return pad(date.getDate())+'-'+pad(date.getMonth()+1)+'-'+date.getFullYear()}
-function cleanPrayerTime(value){return String(value||'').split(' ')[0].slice(0,5)}\nfunction prayerTime12(value){const [hh,mm]=String(value||'').split(':').map(Number);if(!Number.isFinite(hh)||!Number.isFinite(mm))return value;const d=new Date();d.setHours(hh,mm,0,0);return d.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit',hourCycle:'h12'});}
+function cleanPrayerTime(value){return String(value||'').split(' ')[0].slice(0,5)}
+function prayerTime12(value){const [hh,mm]=String(value||'').split(':').map(Number);if(!Number.isFinite(hh)||!Number.isFinite(mm))return value;const d=new Date();d.setHours(hh,mm,0,0);return d.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit',hourCycle:'h12'});}
 async function fetchPrayerDay(date,coords){
  const method=$('prayerMethod').value||'3';
  const url='https://api.aladhan.com/v1/timings/'+localDateParam(date)+'?latitude='+encodeURIComponent(coords.latitude)+'&longitude='+encodeURIComponent(coords.longitude)+'&method='+method+'&school=0&latitudeAdjustmentMethod=3';
@@ -190,10 +191,11 @@ let natureCtx=null,rainNodes=[],windNodes=[],rainOn=false,windOn=false;
 function makeNoise(ctx,frequency,filterType){const size=ctx.sampleRate*2,buffer=ctx.createBuffer(1,size,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<size;i++)data[i]=(Math.random()*2-1)*.55;const src=ctx.createBufferSource();src.buffer=buffer;src.loop=true;const filter=ctx.createBiquadFilter();filter.type=filterType;filter.frequency.value=frequency;const gain=ctx.createGain();gain.gain.value=0;src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start();return {src,gain};}
 function initNature(){if(!natureCtx)natureCtx=new (window.AudioContext||window.webkitAudioContext)();if(natureCtx.state==='suspended')natureCtx.resume();if(!rainNodes.length)rainNodes=[makeNoise(natureCtx,4500,'highpass'),makeNoise(natureCtx,900,'lowpass')];if(!windNodes.length)windNodes=[makeNoise(natureCtx,320,'lowpass')];}
 function setRain(on){initNature();rainOn=on;const now=natureCtx.currentTime;rainNodes.forEach((n,i)=>n.gain.gain.setTargetAtTime(on?(i?.018:.035):0,now,.8));$('gardenSoundToggle').classList.toggle('active',on||windOn);$('gardenSoundToggle').textContent=on?'♫ إيقاف صوت المطر':'♫ تشغيل أصوات الطبيعة';}
-function setWind(on){initNature();windOn=on;windNodes.forEach(n=>n.gain.gain.setTargetAtTime(on?.025:0,natureCtx.currentTime,1.8));$('gardenWindToggle').classList.toggle('active',on);$('gardenWindToggle').textContent=on?'🌬️ إيقاف الرياح':'🌬️ صوت الرياح';}
+function setWind(on){initNature();windOn=on;windNodes.forEach(n=>n.gain.gain.setTargetAtTime(on ? .025 : 0,natureCtx.currentTime,1.8));$('gardenWindToggle').classList.toggle('active',on);$('gardenWindToggle').textContent=on?'🌬️ إيقاف الرياح':'🌬️ صوت الرياح';}
 $('gardenSoundToggle').onclick=()=>setRain(!rainOn);$('gardenWindToggle').onclick=()=>setWind(!windOn);
-function dhikrRainCue(){initNature();const now=natureCtx.currentTime;rainNodes.forEach((n,i)=>{n.gain.gain.cancelScheduledValues(now);n.gain.gain.setTargetAtTime(i?.012:.025,now,.15);n.gain.gain.setTargetAtTime(0,now+2.6,.7)});}
-\n/* Dhikr garden: lifetime growth and daily counters */
+function dhikrRainCue(){initNature();const now=natureCtx.currentTime;rainNodes.forEach((n,i)=>{n.gain.gain.cancelScheduledValues(now);n.gain.gain.setTargetAtTime(i ? .012 : .025,now,.15);n.gain.gain.setTargetAtTime(0,now+2.6,.7)});}
+
+/* Dhikr garden: lifetime growth and daily counters */
 const DHIKR_KEY='adel-taskflow-dhikr-garden-v1';
 const DHIKR_ITEMS=[
  {id:'istighfar',name:'الاستغفار',phrase:'أستغفر الله',effect:'تنبت شجيرات خضراء'},
