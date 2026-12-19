@@ -32,6 +32,12 @@ button,input,select{font:inherit}button{touch-action:manipulation}.wrap{position
 .notice-status{padding:13px;border-radius:13px;border:1px solid var(--line);background:#ffffff07;color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:12px}.notice-status strong{color:#e9ddff}.reminder-item{padding:12px 2px;border-top:1px solid #ffffff0b;display:flex;gap:10px;align-items:center;justify-content:space-between}.reminder-item b{font-size:13px}.reminder-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 dialog{border:1px solid #a78bfa55;border-radius:20px;background:#17142b;color:var(--text);width:min(510px,calc(100% - 25px));padding:21px;box-shadow:0 25px 90px #000b}dialog::backdrop{background:#05040bcc;backdrop-filter:blur(7px)}dialog h3{margin:0 0 12px}.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1}
 footer{text-align:center;color:#716b8c;font-size:11px;margin-top:23px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,18px);background:#292344;border:1px solid #a78bfa55;color:#f5f3ff;padding:11px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;box-shadow:0 10px 35px #0006;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Prayer and dhikr garden */
+.prayer-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.prayer-list{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.prayer-time{padding:13px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;display:flex;justify-content:space-between;align-items:center;gap:8px}.prayer-time.next{border-color:#bef26488;background:#bef26412;box-shadow:0 0 22px #bef26416}.prayer-time span{font-size:12px;color:var(--muted)}.prayer-time b{font-size:15px;font-variant-numeric:tabular-nums}.prayer-meta{color:var(--muted);font-size:12px;line-height:1.8}.prayer-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prayer-controls select{max-width:100%;background:#17142b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px}.next-prayer{padding:15px;border-radius:15px;background:linear-gradient(120deg,#263d38,#1d2940);border:1px solid #bef26444;margin-bottom:12px}.next-prayer small{color:#d9f99d}.next-prayer strong{display:block;font-size:23px;margin-top:3px;font-variant-numeric:tabular-nums}.garden-panel{overflow:hidden}.garden-scene{position:relative;overflow:hidden;border:1px solid #b7d88a44;border-radius:18px;background:linear-gradient(#172b43 0%,#314b55 47%,#bd9662 48%,#d6a86a 100%);min-height:235px;isolation:isolate}.garden-scene:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#ffe9a4;box-shadow:0 0 50px #ffe9a477;top:24px;left:13%;opacity:.9}.garden-scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}.garden-caption{position:absolute;z-index:2;bottom:10px;right:13px;color:#fff;text-shadow:0 2px 6px #302010;font-size:12px;font-weight:700}.garden-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.garden-stat{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}.garden-stat b{display:block;font-size:20px;color:#d9f99d}.garden-stat span{font-size:11px;color:var(--muted)}.dhikr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.dhikr-card{border:1px solid var(--line);background:#ffffff08;border-radius:15px;padding:13px;display:flex;align-items:center;gap:10px;min-width:0}.dhikr-card button{border:0;border-radius:12px;padding:10px 12px;background:linear-gradient(130deg,#d9f99d,#65a30d);color:#14220b;font-weight:800;cursor:pointer;min-width:90px;touch-action:manipulation}.dhikr-card button:active{transform:scale(.96)}.dhikr-copy{min-width:0;flex:1}.dhikr-copy b{display:block;font-size:14px}.dhikr-copy small{color:var(--muted);font-size:11px}.dhikr-count{font-size:20px;font-weight:800;color:#d9f99d;font-variant-numeric:tabular-nums}.dhikr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.garden-progress{height:8px;border-radius:20px;background:#ffffff14;overflow:hidden;margin-top:8px}.garden-progress i{display:block;height:100%;background:linear-gradient(90deg,#84cc16,#bef264,#fef08a);border-radius:20px;transition:width .4s}.section-intro{color:var(--muted);font-size:12px;line-height:1.9;margin:-5px 0 14px}
+@media(max-width:780px){.prayer-grid{grid-template-columns:1fr}.prayer-list{grid-template-columns:repeat(2,1fr)}.dhikr-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.garden-scene svg .plant{transform-box:fill-box;transform-origin:bottom;animation:plantGrow .7s cubic-bezier(.2,.8,.2,1) both}@keyframes plantGrow{from{transform:scaleY(.05);opacity:.2}to{transform:scaleY(1);opacity:1}}}
+
 @media(max-width:780px){.wrap{padding:17px 12px 38px}.main,.review-layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.hero{padding:20px 16px}.hero-art{width:88px}.planet{width:66px;height:66px}.planet svg{width:43px}.today{font-size:10px;padding:8px}.brand h1{font-size:17px}.hero h2{font-size:22px}.panel{padding:14px}.top-right{gap:5px}.top-right .btn{padding:8px 9px;font-size:11px}}
 @media(max-width:430px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.today{max-width:130px}.hero-art{width:68px}.hero-art .planet{width:58px;height:58px}.stats .stat-top{font-size:10px}.stat b{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
@@ -40,11 +46,42 @@ footer{text-align:center;color:#716b8c;font-size:11px;margin-top:23px}.toast{pos
 <header class="top"><div class="brand"><div class="logo">A</div><div><h1>Adel TaskFlow</h1><p>مساحتك الخاصة للتركيز والإنجاز</p></div></div><div class="top-right"><div class="today"><div id="today"></div><div class="clock" id="clock">--:--:--</div></div><button class="btn secondary small" id="installApp">تثبيت التطبيق ⬇</button><button class="btn secondary small" id="enableNotifications">تفعيل التنبيهات 🔔</button></div></header>
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> YOUR DAILY MOMENTUM</div><h2>كل إنجاز يبدأ <span class="gradient-text">بخطوة.</span></h2><p id="greeting">رتّب يومك، ركّز، واترك إنجازاتك تتحدث.</p></div><div class="hero-art"><span class="star s1">✦</span><span class="star s2">✧</span><div class="planet"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 33.5 27 43l21-24" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 5 38 11 47 10 48 19 55 25 51 33 54 42 46 47 43 56 34 54 26 59 20 52 11 51 10 42 4 35 9 27 7 18 16 15 21 7 29 10Z" stroke="#EDE9FE" stroke-width="2" opacity=".65"/></svg></div></div></section>
 <section class="stats"><div class="stat"><div class="stat-top"><span>إجمالي المهام</span><span class="stat-icon">▤</span></div><b id="total">0</b></div><div class="stat"><div class="stat-top"><span>مكتملة</span><span class="stat-icon">✓</span></div><b id="completed">0</b></div><div class="stat"><div class="stat-top"><span>قيد التنفيذ</span><span class="stat-icon">◷</span></div><b id="active">0</b></div><div class="stat"><div class="stat-top"><span>متأخرة</span><span class="stat-icon">!</span></div><b id="overdue">0</b></div></section>
-<nav class="nav" id="nav"><button class="active" data-view="tasksView">✦ المهام</button><button data-view="reviewView">◷ المراجعة والتركيز</button><button data-view="remindersView">🔔 التذكيرات</button></nav>
+<nav class="nav" id="nav"><button class="active" data-view="tasksView">✦ المهام</button><button data-view="reviewView">◷ المراجعة والتركيز</button><button data-view="remindersView">🔔 التذكيرات</button><button data-view="prayerView">🕌 مواقيت الصلاة</button><button data-view="dhikrView">🌱 حديقة الأذكار</button></nav>
 <section class="view active" id="tasksView"><div class="main"><section class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مهامي</h3></div><button class="btn" id="add">＋ إضافة مهمة</button></div><div class="filters" id="filters"><button class="chip active" data-filter="all">الكل</button><button class="chip" data-filter="active">غير مكتملة</button><button class="chip" data-filter="done">مكتملة</button><button class="chip" data-filter="today">اليوم</button></div><div id="tasks"></div></section>
 <aside class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>نظرة عامة</h3></div></div><div class="ring-wrap"><div class="ring" id="ring"><strong id="percent">0%</strong></div><div class="ring-copy"><b>تقدمك اليوم</b><p id="progressText">كل مهمة تنجزها تقرّبك من هدفك.</p></div></div><div class="sidebox"><h4>تقدمك حسب المجال</h4><div id="categories"></div></div><div class="sidebox tip"><h4>تذكير لك</h4><p class="note">لا تملأ يومك بعشر مهام كبيرة. اختر 3 أولويات حقيقية، وابدأ بالأهم قبل أن تفتح وسائل التواصل.</p></div><button class="btn secondary" style="width:100%" id="clearDone">حذف المهام المكتملة</button></aside></div></section>
 <section class="view" id="reviewView"><div class="review-layout"><section class="panel timer-panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مساحة المراجعة العميقة</h3></div></div><div class="timer-modes"><button class="chip active" data-mode="focus">تركيز</button><button class="chip" data-mode="short">استراحة قصيرة</button><button class="chip" data-mode="long">استراحة طويلة</button></div><div class="timer-ring" id="timerRing"><div class="timer-inner"><div class="timer-label" id="timerLabel">وقت التركيز</div><div class="timer" id="timer">25:00</div><div class="timer-label" id="timerHint">جلسة واحدة تصنع فرقاً</div></div></div><div class="timer-actions"><button class="btn" id="startTimer">ابدأ التركيز</button><button class="btn secondary" id="resetTimer">إعادة ضبط</button></div><div class="timer-settings"><span>مدة التركيز</span><input id="focusMinutes" type="number" min="1" max="180" value="25"><span>دقيقة</span></div><p class="help">اختر مهمة من القائمة المجاورة لربط جلسة المراجعة بها. المؤقت يستمر بدقة حتى لو انتقلت إلى تبويب آخر داخل الموقع.</p></section><aside class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>ماذا ستراجع الآن؟</h3></div></div><div class="review-list" id="reviewTasks"></div><div class="sidebox tip" style="margin-top:14px"><h4>طريقة المراجعة</h4><p class="note">ابدأ بجلسة تركيز، أبعد المشتتات، ثم خذ استراحة قصيرة. كرر الدورة، وسجّل إنجازك بعد الانتهاء.</p></div></aside></div></section>
 <section class="view" id="remindersView"><div class="main"><section class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مركز التذكيرات والتنبيهات</h3></div><button class="btn small" id="askPermission">السماح بالإشعارات</button></div><div class="notice-status" id="notificationStatus">تحقق من حالة الإشعارات...</div><p class="help">يمكنك ضبط موعد لكل مهمة من نموذج الإضافة. سيعرض الموقع تنبيهاً داخل الصفحة ويرسل إشعار المتصفح عندما يكون الموقع مفتوحاً. قد يمنع المتصفح أو نظام الهاتف الإشعارات إذا كان الموقع مغلقاً أو لم تسمح بها.</p><div id="reminderList"></div></section><aside class="panel"><h3>إعدادات التنبيه</h3><div class="sidebox" style="margin-top:13px"><h4>التوقيت المحلي</h4><p class="note" id="timezone">يتم استخدام توقيت جهازك تلقائياً.</p></div><div class="sidebox"><h4>ملاحظة مهمة</h4><p class="note">لا نستخدم توقيتاً ثابتاً مثل توقيت الصين أو ألمانيا. يعتمد الموقع على ساعة جهازك ومنطقته الزمنية، ويتكيف معها تلقائياً عند السفر.</p></div><button class="btn secondary" id="testNotification" style="width:100%">إرسال إشعار تجريبي</button></aside></div></section>
+
+<section class="view" id="prayerView">
+ <div class="prayer-grid">
+  <section class="panel">
+   <div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مواقيت الصلاة</h3></div><button class="btn secondary small" id="refreshPrayer">تحديث الموقع ↻</button></div>
+   <p class="section-intro">نستخدم موقع جهازك لحساب المواقيت المحلية. اسمح بالوصول للموقع عند الطلب، أو اختر طريقة الحساب المناسبة لمسجدك.</p>
+   <div class="next-prayer" id="nextPrayerBox"><small id="nextPrayerLabel">الصلاة القادمة</small><strong id="nextPrayerTime">--:--</strong><span id="nextPrayerCountdown" class="prayer-meta">جارٍ تحديد موقعك...</span></div>
+   <div class="prayer-list" id="prayerTimes"><div class="empty">اضغط «تحديث الموقع» لعرض المواقيت.</div></div>
+   <div class="prayer-controls" style="margin-top:14px"><label for="prayerMethod" class="prayer-meta">طريقة الحساب:</label><select id="prayerMethod"><option value="3">رابطة العالم الإسلامي</option><option value="13">تركيا – ديانت</option><option value="4">أم القرى</option><option value="2">أمريكا الشمالية (ISNA)</option><option value="5">الهيئة المصرية</option><option value="1">كراتشي</option></select><span class="prayer-meta" id="prayerLocation">لم يتم تحديد الموقع بعد</span></div>
+  </section>
+  <aside class="panel"><h3>تنبيه بخصوص المواقيت</h3><div class="sidebox" style="margin-top:13px"><h4>تأكد من مسجدك المحلي</h4><p class="note">قد تختلف أوقات الحساب الفلكي دقائق عن تقويم المسجد أو الجهة الإسلامية المحلية. يمكنك تغيير طريقة الحساب من القائمة.</p></div><div class="sidebox"><h4>خصوصية موقعك</h4><p class="note">يُستخدم خط العرض والطول في طلب حساب المواقيت فقط، ويُحفظان على جهازك لتسهيل التحديث لاحقاً.</p></div><div class="sidebox"><h4>التوقيت</h4><p class="note" id="prayerTimezone">يعتمد التطبيق على توقيت جهازك المحلي.</p></div></aside>
+ </div>
+</section>
+<section class="view" id="dhikrView">
+ <section class="panel garden-panel">
+  <div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>حديقة أذكارك 🌿</h3></div><span class="tag" id="gardenLevel">أرض تنتظر ذكرك</span></div>
+  <p class="section-intro">كل ذكر تسجله يترك أثراً في حديقتك. الاستغفار ينبت الخضرة، والتسبيح يغرس النخيل، وبقية الأذكار تزهر المكان. هذا تمثيل تحفيزي لثباتك، وليس ميزاناً للأجر؛ فالأجر عند الله وحده.</p>
+  <div class="garden-scene" id="gardenScene"><svg id="gardenSvg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-label="حديقة تنمو مع الأذكار"></svg><div class="garden-caption" id="gardenCaption">ابدأ أول ذكر… وسترى أرضك تنبض بالحياة</div></div>
+  <div class="garden-stats">
+   <div class="garden-stat"><b id="totalDhikr">0</b><span>مجموع أذكارك</span></div>
+   <div class="garden-stat"><b id="todayDhikr">0</b><span>أذكار اليوم</span></div>
+   <div class="garden-stat"><b id="gardenPlants">0</b><span>ما نبت في حديقتك</span></div>
+  </div>
+  <div class="prayer-meta">رحلة إحياء الأرض <span id="gardenPercent">0%</span><div class="garden-progress"><i id="gardenProgress" style="width:0%"></i></div></div>
+ </section>
+ <section class="panel" style="margin-top:14px">
+  <div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>اختر ذكرك واضغط مع كل مرة</h3></div><span class="prayer-meta">عداد يومي + مجموع دائم</span></div>
+  <div class="dhikr-grid" id="dhikrGrid"></div>
+  <div class="dhikr-actions"><button class="btn secondary small" id="resetDhikrToday">تصفير عداد اليوم</button><span class="prayer-meta">تصفير اليوم لا يمحو نمو الحديقة أو مجموعك الكلي.</span></div>
+ </section>
+</section>
 <footer>✦ Adel TaskFlow · بياناتك محفوظة على هذا المتصفح فقط</footer></div>
 <dialog id="modal"><form id="taskForm"><h3 id="modalTitle">إضافة مهمة جديدة</h3><input type="hidden" id="taskId"><div class="form-grid"><div class="field full"><label for="title">اسم المهمة</label><input id="title" required maxlength="100" placeholder="مثلاً: مراجعة درس ألماني"></div><div class="field"><label for="category">المجال</label><select id="category"><option>الدراسة</option><option>الألمانية</option><option>الصينية</option><option>الإنجليزية</option><option>القرآن</option><option>الرياضة</option><option>المشاريع</option><option>شخصي</option></select></div><div class="field"><label for="priority">الأولوية</label><select id="priority"><option value="high">عاجلة</option><option value="medium" selected>متوسطة</option><option value="low">منخفضة</option></select></div><div class="field"><label for="duration">المدة المتوقعة (بالساعات)</label><input id="duration" type="number" min="0.25" max="24" step="0.25" value="1"></div><div class="field"><label for="due">موعد المهمة</label><input type="datetime-local" id="due"></div></div><label class="reminder-row"><input type="checkbox" id="remind" checked> ذكّرني عند حلول الموعد</label><p class="help">تُعرض المواعيد حسب التوقيت المحلي لجهازك.</p><div class="modal-actions"><button class="btn" type="submit">حفظ المهمة</button><button class="btn secondary" type="button" id="cancel">إلغاء</button></div></form></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -79,7 +116,97 @@ $('add').onclick=()=>{$('taskForm').reset();$('taskId').value='';$('duration').v
 $('taskForm').onsubmit=e=>{e.preventDefault();const id=$('taskId').value,old=tasks.find(t=>t.id===id),data={id:id||String(Date.now()),title:$('title').value.trim(),category:$('category').value,priority:$('priority').value,duration:Math.round(Math.max(.25,Math.min(24,Number($('duration').value)||1))*60),dueAt:$('due').value,remind:$('remind').checked,reminded:old&&old.dueAt===$('due').value?old.reminded:false,done:old?old.done:false};if(!data.title)return;if(old)Object.assign(old,data);else tasks.unshift(data);$('modal').close();save();toast(old?'تم تحديث المهمة':'تمت إضافة المهمة بنجاح ✨')};
 $('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('active',x===b));render()};
 $('clearDone').onclick=()=>{const n=tasks.filter(t=>t.done).length;if(n&&confirm('حذف '+n+' مهمة مكتملة؟')){tasks=tasks.filter(t=>!t.done);save();toast('تم حذف المهام المكتملة')}else if(!n)toast('لا توجد مهام مكتملة بعد')};
-$('nav').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;currentView=b.dataset.view;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===currentView));if(currentView==='reviewView')renderReview();if(currentView==='remindersView')renderReminders()};
+$('nav').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;currentView=b.dataset.view;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===currentView));if(currentView==='reviewView')renderReview();if(currentView==='remindersView')renderReminders();if(currentView==='prayerView'&&!prayerData)loadPrayerTimes(!!prayerCoords);if(currentView==='dhikrView')renderGarden()};
+
+/* Prayer times: device geolocation + AlAdhan API */
+const PRAYER_LOC_KEY='adel-taskflow-prayer-location-v1';
+let prayerCoords=null,prayerData=null,prayerRefreshTimer=null;
+const prayerNames=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+function localDateParam(date){return pad(date.getDate())+'-'+pad(date.getMonth()+1)+'-'+date.getFullYear()}
+function cleanPrayerTime(value){return String(value||'').split(' ')[0].slice(0,5)}
+async function fetchPrayerDay(date,coords){
+ const method=$('prayerMethod').value||'3';
+ const url='https://api.aladhan.com/v1/timings/'+localDateParam(date)+'?latitude='+encodeURIComponent(coords.latitude)+'&longitude='+encodeURIComponent(coords.longitude)+'&method='+method+'&school=0&latitudeAdjustmentMethod=3';
+ const response=await fetch(url);if(!response.ok)throw new Error('تعذر جلب المواقيت');
+ const json=await response.json();if(json.code!==200||!json.data?.timings)throw new Error('لم تصل بيانات المواقيت');
+ return json.data;
+}
+function renderPrayerTimes(data,tomorrowData){
+ prayerData=data;
+ const timings=data.timings,now=new Date(),todayItems=prayerNames.map(([key,label])=>({key,label,time:cleanPrayerTime(timings[key])}));
+ const next=todayItems.find(item=>{const [h,m]=item.time.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return d>now});
+ let nextItem=next,nextDate=new Date(),nextTime=null;
+ if(nextItem){const [h,m]=nextItem.time.split(':').map(Number);nextTime=new Date();nextTime.setHours(h,m,0,0)}
+ else if(tomorrowData){nextItem={key:'Fajr',label:'الفجر'};const [h,m]=cleanPrayerTime(tomorrowData.timings.Fajr).split(':').map(Number);nextDate=new Date(Date.now()+86400000);nextTime=new Date(nextDate.getFullYear(),nextDate.getMonth(),nextDate.getDate(),h,m)}
+ $('nextPrayerLabel').textContent=nextItem?'الصلاة القادمة: '+nextItem.label:'مواقيت اليوم';
+ $('nextPrayerTime').textContent=nextItem?nextItem.time:'—';
+ if(nextTime){const diff=Math.max(0,nextTime-Date.now()),hours=Math.floor(diff/3600000),mins=Math.floor(diff%3600000/60000);$('nextPrayerCountdown').textContent='متبقي '+(hours?hours+' ساعة و ':'')+mins+' دقيقة'}
+ $('prayerTimes').innerHTML=todayItems.map(item=>'<div class="prayer-time '+(nextItem?.key===item.key?'next':'')+'"><span>'+item.label+'</span><b>'+item.time+'</b></div>').join('');
+ const tz=data.meta?.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone||'توقيت الجهاز';
+ $('prayerTimezone').textContent='المنطقة الزمنية: '+tz+' · التاريخ: '+(data.date?.readable||new Date().toLocaleDateString('ar'));
+}
+async function loadPrayerTimes(useSaved=false){
+ if(!navigator.geolocation){toast('المتصفح لا يدعم تحديد الموقع');return}
+ $('prayerLocation').textContent='جارٍ تحديد موقعك...';
+ const getCoords=()=>new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(pos=>resolve({latitude:pos.coords.latitude,longitude:pos.coords.longitude}),reject,{enableHighAccuracy:false,timeout:15000,maximumAge:3600000}));
+ try{
+  if(useSaved&&prayerCoords){/* use cached device coordinates */}
+  else {prayerCoords=await getCoords();localStorage.setItem(PRAYER_LOC_KEY,JSON.stringify(prayerCoords))}
+  const today=new Date(),tomorrow=new Date(Date.now()+86400000);
+  const [data,tomorrowData]=await Promise.all([fetchPrayerDay(today,prayerCoords),fetchPrayerDay(tomorrow,prayerCoords)]);
+  renderPrayerTimes(data,tomorrowData);
+  $('prayerLocation').textContent='تم تحديد الموقع · '+prayerCoords.latitude.toFixed(3)+', '+prayerCoords.longitude.toFixed(3);
+  toast('تم تحديث مواقيت الصلاة');
+ }catch(error){
+  if(error.code===1)$('prayerLocation').textContent='لم تسمح بالوصول للموقع. فعّل إذن الموقع من إعدادات المتصفح.';
+  else $('prayerLocation').textContent='تعذر تحديد الموقع أو الاتصال. حاول مرة أخرى.';
+  if(!prayerData)$('prayerTimes').innerHTML='<div class="empty">لم نتمكن من تحميل المواقيت. تحقق من إذن الموقع والإنترنت.</div>';
+ }
+}
+$('refreshPrayer').onclick=()=>{prayerCoords=null;loadPrayerTimes(false)};
+$('prayerMethod').onchange=()=>{if(prayerCoords)loadPrayerTimes(true)};
+try{const saved=JSON.parse(localStorage.getItem(PRAYER_LOC_KEY)||'null');if(saved&&Number.isFinite(saved.latitude)&&Number.isFinite(saved.longitude))prayerCoords=saved}catch(e){}
+$('prayerTimezone').textContent='المنطقة الزمنية الحالية: '+(Intl.DateTimeFormat().resolvedOptions().timeZone||'توقيت الجهاز');
+/* Dhikr garden: lifetime growth and daily counters */
+const DHIKR_KEY='adel-taskflow-dhikr-garden-v1';
+const DHIKR_ITEMS=[
+ {id:'istighfar',name:'الاستغفار',phrase:'أستغفر الله',effect:'تنبت شجيرات خضراء'},
+ {id:'tasbih',name:'التسبيح',phrase:'سبحان الله',effect:'تغرس نخلة جديدة'},
+ {id:'tahmid',name:'التحميد',phrase:'الحمد لله',effect:'تتفتح أزهار جميلة'},
+ {id:'takbir',name:'التكبير',phrase:'الله أكبر',effect:'يزداد نور الحديقة'},
+ {id:'tahlil',name:'التهليل',phrase:'لا إله إلا الله',effect:'تنمو براعم جديدة'},
+ {id:'salawat',name:'الصلاة على النبي ﷺ',phrase:'اللهم صل وسلم على نبينا محمد',effect:'تتفتح ورود بيضاء'}
+];
+let dhikrState={total:{},daily:{},date:dateKey()};
+try{const saved=JSON.parse(localStorage.getItem(DHIKR_KEY)||'null');if(saved&&saved.total)dhikrState=saved}catch(e){}
+function saveDhikr(){localStorage.setItem(DHIKR_KEY,JSON.stringify(dhikrState))}
+function syncDhikrDay(){const today=dateKey();if(dhikrState.date!==today){dhikrState.date=today;dhikrState.daily={};saveDhikr()}}
+function dhikrTotal(){return Object.values(dhikrState.total).reduce((a,b)=>a+(Number(b)||0),0)}
+function dhikrToday(){return Object.values(dhikrState.daily).reduce((a,b)=>a+(Number(b)||0),0)}
+function plantShrub(x,y,scale){return '<g class="plant" transform="translate('+x+' '+y+') scale('+scale+')"><path d="M0 0 Q-3 -18 -12 -24 M0 0 Q3 -22 13 -29" stroke="#477b32" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-13" cy="-25" r="10" fill="#70a94b"/><circle cx="1" cy="-31" r="12" fill="#8fc65b"/><circle cx="14" cy="-27" r="10" fill="#5f963d"/><circle cx="0" cy="-17" r="10" fill="#77ad48"/></g>'}
+function plantPalm(x,y,scale){return '<g class="plant" transform="translate('+x+' '+y+') scale('+scale+')"><path d="M0 0 Q-5 -32 0 -69" stroke="#a66c35" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M0 -67 Q-34 -100 -51 -75 Q-24 -83 0 -65 Q-17 -111 0 -108 Q5 -84 0 -65 Q22 -108 39 -94 Q22 -76 0 -65 Q48 -78 51 -54 Q23 -60 0 -65 Q-41 -52 -47 -32 Q-19 -47 0 -65" fill="#4d963d" stroke="#83b94d" stroke-width="2"/><path d="M-5 -8l5 8 6 -8" fill="none" stroke="#d19a58" stroke-width="3"/></g>'}
+function flower(x,y,color){return '<g class="plant" transform="translate('+x+' '+y+')"><path d="M0 0v-17" stroke="#4c853b" stroke-width="3"/><circle cy="-21" r="5" fill="'+color+'"/><circle cx="-6" cy="-17" r="5" fill="'+color+'"/><circle cx="6" cy="-17" r="5" fill="'+color+'"/><circle cy="-13" r="5" fill="'+color+'"/><circle r="3" cy="-17" fill="#f7d36b"/></g>'}
+function renderGarden(){
+ syncDhikrDay();
+ const ist=Number(dhikrState.total.istighfar)||0,tas=Number(dhikrState.total.tasbih)||0,other=dhikrTotal()-ist-tas;
+ const shrubs=Math.min(24,Math.floor(ist/10)),palms=Math.min(16,Math.floor(tas/10)),flowers=Math.min(30,Math.floor(other/10));
+ const all=dhikrTotal(),plants=shrubs+palms+flowers,percent=Math.min(100,Math.round(all/500*100));
+ let scene='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172b43"/><stop offset="1" stop-color="#668078"/></linearGradient><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#d8b478"/><stop offset="1" stop-color="#a97845"/></linearGradient></defs><rect width="900" height="300" fill="url(#sky)"/><circle cx="135" cy="68" r="36" fill="#ffe9a4"/><path d="M0 170 Q170 115 340 177 T680 165 T900 155 V300 H0Z" fill="#d7b17a"/><path d="M0 218 Q190 170 360 218 T700 205 T900 218 V300 H0Z" fill="url(#sand)"/><path d="M0 255 Q180 225 360 255 T720 245 T900 255 V300 H0Z" fill="'+(all>20?'#6e984b':'#b7834e')+'" opacity=".9"/>';
+ const positions=[[80,245],[150,252],[225,237],[300,250],[380,244],[470,253],[560,239],[650,250],[745,243],[830,253],[115,210],[270,210],[430,215],[590,210],[770,212],[185,270],[345,272],[515,270],[685,272],[850,270],[45,275],[900,275],[720,190],[340,190]];
+ for(let i=0;i<shrubs;i++){const [x,y]=positions[i%positions.length];scene+=plantShrub(x,y,.65+(i%3)*.15)}
+ for(let i=0;i<palms;i++){const [x,y]=positions[(i*3+2)%positions.length];scene+=plantPalm(x,y,.55+(i%3)*.13)}
+ const colors=['#f9a8d4','#fef08a','#c4b5fd','#fda4af'];for(let i=0;i<flowers;i++){const [x,y]=positions[(i*5+4)%positions.length];scene+=flower(x,y,colors[i%colors.length])}
+ $('gardenSvg').innerHTML=scene;
+ $('totalDhikr').textContent=all.toLocaleString('ar');$('todayDhikr').textContent=dhikrToday().toLocaleString('ar');$('gardenPlants').textContent=plants.toLocaleString('ar');
+ $('gardenPercent').textContent=percent+'%';$('gardenProgress').style.width=percent+'%';
+ $('gardenLevel').textContent=all===0?'أرض تنتظر ذكرك':all<100?'أول البراعم':all<500?'حديقة تنمو':'واحة عامرة';
+ $('gardenCaption').textContent=all===0?'ابدأ أول ذكر… وسترى أرضك تنبض بالحياة':palms?'كبرت حديقتك: '+palms+' نخلة و'+shrubs+' شجيرة':'بدأت أرضك تخضرّ: '+shrubs+' شجيرة و'+flowers+' زهرة';
+ $('dhikrGrid').innerHTML=DHIKR_ITEMS.map(item=>'<div class="dhikr-card"><div class="dhikr-copy"><b>'+item.name+'</b><small>'+item.phrase+' · '+item.effect+'</small><div class="dhikr-count">'+(Number(dhikrState.daily[item.id])||0).toLocaleString('ar')+'</div></div><button type="button" data-dhikr="'+item.id+'">اذكر الله</button></div>').join('');
+}
+$('dhikrGrid').onclick=e=>{const button=e.target.closest('[data-dhikr]');if(!button)return;syncDhikrDay();const id=button.dataset.dhikr;dhikrState.total[id]=(Number(dhikrState.total[id])||0)+1;dhikrState.daily[id]=(Number(dhikrState.daily[id])||0)+1;saveDhikr();renderGarden();if(navigator.vibrate)navigator.vibrate(12);const item=DHIKR_ITEMS.find(x=>x.id===id);const total=dhikrState.total[id];if(total%10===0)toast(item.name+': اكتمل 10 أذكار إضافية — انظر إلى حديقتك 🌱')};
+$('resetDhikrToday').onclick=()=>{if(!confirm('تصفير عدادات اليوم فقط؟ سيبقى مجموعك الكلي وحديقتك كما هما.'))return;dhikrState.daily={};dhikrState.date=dateKey();saveDhikr();renderGarden();toast('تم تصفير عداد اليوم، وحديقتك محفوظة 🌿')};
+renderGarden();
+
 function setTimerMode(mode){timerMode=mode;const mins=mode==='focus'?Math.max(1,Math.min(180,Number($('focusMinutes').value)||25)):mode==='short'?5:15;timerTotal=mins*60;timerSeconds=timerTotal;timerRunning=false;clearInterval(timerInterval);$('timerLabel').textContent=mode==='focus'?'وقت التركيز':mode==='short'?'استراحة قصيرة':'استراحة طويلة';$('startTimer').textContent='ابدأ التركيز';document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));updateTimerUI()}
 function updateTimerUI(){const m=Math.floor(timerSeconds/60),s=timerSeconds%60;$('timer').textContent=pad(m)+':'+pad(s);$('timerRing').style.setProperty('--timer-progress',(timerSeconds/timerTotal*100)+'%');$('timerHint').textContent=tasks.find(t=>t.id===selectedTaskId)?.title||(timerMode==='focus'?'جلسة واحدة تصنع فرقاً':'استعد للجلسة التالية')}
 function tickTimer(){timerSeconds=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));updateTimerUI();if(timerSeconds<=0){clearInterval(timerInterval);timerRunning=false;$('startTimer').textContent='ابدأ من جديد';notify(timerMode==='focus'?'انتهت جلسة التركيز':'انتهت الاستراحة',timerMode==='focus'?'أحسنت! خذ استراحة قصيرة.':'حان وقت العودة إلى التركيز.');}}
