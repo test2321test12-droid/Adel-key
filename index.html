@@ -34,7 +34,7 @@ dialog{border:1px solid #a78bfa55;border-radius:20px;background:#17142b;color:va
 footer{text-align:center;color:#716b8c;font-size:11px;margin-top:23px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,18px);background:#292344;border:1px solid #a78bfa55;color:#f5f3ff;padding:11px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;box-shadow:0 10px 35px #0006;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* Prayer and dhikr garden */
-.prayer-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.prayer-list{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.prayer-time{padding:13px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;display:flex;justify-content:space-between;align-items:center;gap:8px}.prayer-time.next{border-color:#bef26488;background:#bef26412;box-shadow:0 0 22px #bef26416}.prayer-time span{font-size:12px;color:var(--muted)}.prayer-time b{font-size:15px;font-variant-numeric:tabular-nums}.prayer-meta{color:var(--muted);font-size:12px;line-height:1.8}.prayer-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prayer-controls select{max-width:100%;background:#17142b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px}.next-prayer{padding:15px;border-radius:15px;background:linear-gradient(120deg,#263d38,#1d2940);border:1px solid #bef26444;margin-bottom:12px}.next-prayer small{color:#d9f99d}.next-prayer strong{display:block;font-size:23px;margin-top:3px;font-variant-numeric:tabular-nums}.garden-panel{overflow:hidden}.garden-scene{position:relative;overflow:hidden;border:1px solid #b7d88a66;border-radius:18px;background:#b68b58;min-height:360px;aspect-ratio:900/520;isolation:isolate;box-shadow:inset 0 0 45px #172b4355}.garden-scene:before{display:none}.garden-scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}.garden-scene:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,#ffffff12,transparent 35%,#061c2418);animation:droneGlint 7s ease-in-out infinite alternate}.garden-caption{z-index:3;bottom:12px;right:13px;left:13px;text-align:right;background:#081b22a8;border:1px solid #d9fff044;border-radius:10px;padding:8px 11px;backdrop-filter:blur(8px);font-size:11px}.aerial-plant{transform-box:fill-box;transform-origin:center;animation:aerialPop .65s cubic-bezier(.16,1,.3,1) both}.water-body{animation:waterPulse 4s ease-in-out infinite alternate}.water-ripple{animation:rippleMove 5s ease-in-out infinite alternate}.drone-scan{animation:scanDown 6s linear infinite}.drone-mark{animation:droneHover 4s ease-in-out infinite}.drone-hud{filter:drop-shadow(0 1px 3px #10231d)}.drone-label{filter:drop-shadow(0 1px 3px #10231d)}@keyframes aerialPop{from{opacity:0}to{opacity:1}}@keyframes waterPulse{to{opacity:.78;filter:saturate(1.3)}}@keyframes rippleMove{to{transform:translateX(20px);opacity:.2}}@keyframes scanDown{from{transform:translateY(0);opacity:0}15%{opacity:.5}to{transform:translateY(330px);opacity:0}}@keyframes droneHover{50%{opacity:.62}}@keyframes droneGlint{to{opacity:.55}}.garden-scene:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#ffe9a4;box-shadow:0 0 50px #ffe9a477;top:24px;left:13%;opacity:.9}.garden-scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}.garden-caption{position:absolute;z-index:2;bottom:10px;right:13px;color:#fff;text-shadow:0 2px 6px #302010;font-size:12px;font-weight:700}.garden-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.garden-stat{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}.garden-stat b{display:block;font-size:20px;color:#d9f99d}.garden-stat span{font-size:11px;color:var(--muted)}.dhikr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.dhikr-card{border:1px solid var(--line);background:#ffffff08;border-radius:15px;padding:13px;display:flex;align-items:center;gap:10px;min-width:0}.dhikr-card button{border:0;border-radius:12px;padding:10px 12px;background:linear-gradient(130deg,#d9f99d,#65a30d);color:#14220b;font-weight:800;cursor:pointer;min-width:90px;touch-action:manipulation}.dhikr-card button:active{transform:scale(.96)}.dhikr-copy{min-width:0;flex:1}.dhikr-copy b{display:block;font-size:14px}.dhikr-copy small{color:var(--muted);font-size:11px}.dhikr-count{font-size:20px;font-weight:800;color:#d9f99d;font-variant-numeric:tabular-nums}.dhikr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.garden-progress{height:8px;border-radius:20px;background:#ffffff14;overflow:hidden;margin-top:8px}.garden-progress i{display:block;height:100%;background:linear-gradient(90deg,#84cc16,#bef264,#fef08a);border-radius:20px;transition:width .4s}.section-intro{color:var(--muted);font-size:12px;line-height:1.9;margin:-5px 0 14px}
+.prayer-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.prayer-list{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.prayer-time{padding:13px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;display:flex;justify-content:space-between;align-items:center;gap:8px}.prayer-time.next{border-color:#bef26488;background:#bef26412;box-shadow:0 0 22px #bef26416}.prayer-time span{font-size:12px;color:var(--muted)}.prayer-time b{font-size:15px;font-variant-numeric:tabular-nums}.prayer-meta{color:var(--muted);font-size:12px;line-height:1.8}.prayer-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prayer-controls select{max-width:100%;background:#17142b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px}.next-prayer{padding:15px;border-radius:15px;background:linear-gradient(120deg,#263d38,#1d2940);border:1px solid #bef26444;margin-bottom:12px}.next-prayer small{color:#d9f99d}.next-prayer strong{display:block;font-size:23px;margin-top:3px;font-variant-numeric:tabular-nums}.garden-panel{overflow:hidden}.garden-scene{position:relative;overflow:hidden;border:1px solid #b7d88a88;border-radius:18px;background:#8ebc9c;min-height:390px;aspect-ratio:900/520;isolation:isolate;box-shadow:inset 0 0 45px #172b4355}.garden-scene:before{display:none}.garden-scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}.garden-scene:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,#ffffff12,transparent 35%,#061c2418);animation:droneGlint 7s ease-in-out infinite alternate}.garden-caption{z-index:3;bottom:12px;right:13px;left:13px;text-align:right;background:#081b22a8;border:1px solid #d9fff044;border-radius:10px;padding:8px 11px;backdrop-filter:blur(8px);font-size:11px}.aerial-plant{transform-box:fill-box;transform-origin:center;animation:aerialPop .65s cubic-bezier(.16,1,.3,1) both}.water-body{animation:waterPulse 4s ease-in-out infinite alternate}.water-ripple{animation:rippleMove 5s ease-in-out infinite alternate}.drone-scan{animation:scanDown 6s linear infinite}.drone-mark{animation:droneHover 4s ease-in-out infinite}.drone-hud{filter:drop-shadow(0 1px 3px #10231d)}.drone-label{filter:drop-shadow(0 1px 3px #10231d)}@keyframes aerialPop{from{opacity:0}to{opacity:1}}@keyframes waterPulse{to{opacity:.78;filter:saturate(1.3)}}@keyframes rippleMove{to{transform:translateX(20px);opacity:.2}}@keyframes scanDown{from{transform:translateY(0);opacity:0}15%{opacity:.5}to{transform:translateY(330px);opacity:0}}@keyframes droneHover{50%{opacity:.62}}@keyframes droneGlint{to{opacity:.55}}.garden-scene:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#ffe9a4;box-shadow:0 0 50px #ffe9a477;top:24px;left:13%;opacity:.9}.garden-scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}.garden-caption{position:absolute;z-index:2;bottom:10px;right:13px;color:#fff;text-shadow:0 2px 6px #302010;font-size:12px;font-weight:700}.garden-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.garden-stat{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}.garden-stat b{display:block;font-size:20px;color:#d9f99d}.garden-stat span{font-size:11px;color:var(--muted)}.dhikr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.dhikr-card{border:1px solid var(--line);background:#ffffff08;border-radius:15px;padding:13px;display:flex;align-items:center;gap:10px;min-width:0}.dhikr-card button{border:0;border-radius:12px;padding:10px 12px;background:linear-gradient(130deg,#d9f99d,#65a30d);color:#14220b;font-weight:800;cursor:pointer;min-width:90px;touch-action:manipulation}.dhikr-card button:active{transform:scale(.96)}.dhikr-copy{min-width:0;flex:1}.dhikr-copy b{display:block;font-size:14px}.dhikr-copy small{color:var(--muted);font-size:11px}.dhikr-count{font-size:20px;font-weight:800;color:#d9f99d;font-variant-numeric:tabular-nums}.dhikr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.garden-progress{height:8px;border-radius:20px;background:#ffffff14;overflow:hidden;margin-top:8px}.garden-progress i{display:block;height:100%;background:linear-gradient(90deg,#84cc16,#bef264,#fef08a);border-radius:20px;transition:width .4s}.section-intro{color:var(--muted);font-size:12px;line-height:1.9;margin:-5px 0 14px}
 @media(max-width:780px){.prayer-grid{grid-template-columns:1fr}.prayer-list{grid-template-columns:repeat(2,1fr)}.dhikr-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.garden-scene svg .plant{transform-box:fill-box;transform-origin:bottom;animation:plantGrow .7s cubic-bezier(.2,.8,.2,1) both}@keyframes plantGrow{from{transform:scaleY(.05);opacity:.2}to{transform:scaleY(1);opacity:1}}}
 
@@ -218,87 +218,67 @@ function renderGarden(){
  syncDhikrDay();
  const ist=Number(dhikrState.total.istighfar)||0,tas=Number(dhikrState.total.tasbih)||0,other=Math.max(0,dhikrTotal()-ist-tas);
  const all=dhikrTotal();
- // Every tasbih plants a visible palm; other adhkar progressively add shrubs and flowers.
  const palms=Math.min(100,tas),shrubs=Math.min(90,Math.floor(ist/2)),flowers=Math.min(120,Math.floor(ist/3)+Math.floor(other/2));
  const plants=palms+shrubs+flowers,percent=Math.min(100,Math.round(all/500*100));
  const waterLevel=Math.max(0,Math.min(1,(all-8)/42));
  let scene='<defs>'+
- '<linearGradient id="earth" x2="0" y2="1"><stop stop-color="#d8bb82"/><stop offset="1" stop-color="#9c7549"/></linearGradient>'+
- '<linearGradient id="oasisWater" x2="0" y2="1"><stop stop-color="#a5f3fc"/><stop offset=".48" stop-color="#22a6ad"/><stop offset="1" stop-color="#126b78"/></linearGradient>'+
- '<radialGradient id="greenField"><stop stop-color="#91bd58"/><stop offset="1" stop-color="#477d3c"/></radialGradient>'+
- '<filter id="treeShadow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>'+
- '<filter id="waterGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>'+
- '</defs><rect width="900" height="520" fill="url(#earth)"/>'+
- // overhead drone terrain, dunes and cultivated plots
- '<path d="M0 70Q180 10 330 88T650 65T900 90V520H0Z" fill="#c69d65" opacity=".6"/>'+
- '<path d="M0 390Q180 330 330 395T660 380T900 405V520H0Z" fill="#b68b58" opacity=".65"/>'+
- '<path d="M-20 180Q180 130 350 190T690 170T930 190" fill="none" stroke="#e8c994" stroke-width="24" opacity=".25"/>'+
- '<path d="M-20 440Q170 385 360 438T920 430" fill="none" stroke="#795b3b" stroke-width="3" opacity=".25"/>';
- // Water oasis grows with accumulated remembrance, visible from the first milestones.
- if(waterLevel>0){
-  const rx=45+waterLevel*165,ry=18+waterLevel*58;
-  scene+='<ellipse cx="450" cy="270" rx="'+(rx+12)+'" ry="'+(ry+12)+'" fill="#064e5b" opacity=".28" filter="url(#waterGlow)"/>'+
-   '<ellipse cx="450" cy="270" rx="'+rx+'" ry="'+ry+'" fill="url(#oasisWater)" stroke="#b8f3dc" stroke-width="4" class="water-body"/>'+
-   '<path d="M'+(450-rx*.7)+' 265q65 -22 130 0t130 0" fill="none" stroke="#d7ffef" stroke-width="3" opacity=".55" class="water-ripple"/>'+
-   '<path d="M'+(450-rx*.45)+' 285q55 -15 110 0t110 0" fill="none" stroke="#d7ffef" stroke-width="2" opacity=".4" class="water-ripple"/>';
- }
- // A planted green island gradually spreads out from the water.
- const green= Math.min(1,all/110);
- if(green>0){
-  scene+='<ellipse cx="450" cy="270" rx="'+(90+green*290)+'" ry="'+(45+green*155)+'" fill="url(#greenField)" opacity="'+(.25+green*.56)+'"/>'+
-   '<ellipse cx="450" cy="270" rx="'+(55+green*245)+'" ry="'+(26+green*120)+'" fill="none" stroke="#d5e9a1" stroke-width="3" stroke-dasharray="7 12" opacity=".45"/>';
- }
- // Winding sandy footpaths and small garden plots.
- scene+='<path d="M-20 495Q140 410 260 455T500 430T920 485" fill="none" stroke="#f2d7a2" stroke-width="17" opacity=".9"/>'+
- '<path d="M120 -10Q175 120 300 185T420 350T570 540" fill="none" stroke="#efd09a" stroke-width="13" opacity=".85"/>'+
- '<path d="M760 -20Q690 100 650 190T700 340T820 540" fill="none" stroke="#efd09a" stroke-width="11" opacity=".8"/>';
- // Fixed, well-spaced aerial planting grid with deterministic variation.
- const spots=[];
- for(let row=0;row<10;row++)for(let col=0;col<10;col++){
-  const x=75+col*84+Math.sin(row*7+col*3)*15;
-  const y=55+row*45+Math.cos(col*5+row)*9;
-  spots.push([x,y]);
- }
- function aerialPalm(x,y,i){
-  const scale=.72+(i%4)*.11,rot=(i*47)%360;
-  let leaves='';
-  for(let k=0;k<8;k++){
-   const a=k*Math.PI/4,dx=Math.cos(a)*20,dy=Math.sin(a)*16;
-   leaves+='<ellipse cx="'+dx.toFixed(1)+'" cy="'+dy.toFixed(1)+'" rx="8" ry="23" transform="rotate('+(k*45)+' '+dx.toFixed(1)+' '+dy.toFixed(1)+')" fill="'+(k%2?'#347b3e':'#559d49')+'" stroke="#a3d46a" stroke-width="1.2"/>';
-  }
-  return '<g class="aerial-plant" transform="translate('+x+' '+y+') scale('+scale+') rotate('+rot+')">'+
-   '<ellipse cx="3" cy="7" rx="31" ry="25" fill="#203d28" opacity=".3" filter="url(#treeShadow)"/>'+
-   '<circle r="9" fill="#87572f" stroke="#d5a46b" stroke-width="2"/>'+leaves+
-   '<circle r="4" fill="#b9874c" stroke="#f4d18c" stroke-width="1.5"/></g>';
- }
- function aerialShrub(x,y,i){
-  const colors=['#4b8c43','#68a84e','#7ebd59'];
-  return '<g class="aerial-plant" transform="translate('+x+' '+y+') scale('+(0.75+(i%3)*.16)+')">'+
-   '<ellipse cx="3" cy="5" rx="18" ry="14" fill="#253d25" opacity=".25"/>'+
-   '<circle cx="-8" cy="0" r="10" fill="'+colors[i%3]+'"/><circle cx="5" cy="-7" r="12" fill="'+colors[(i+1)%3]+'"/><circle cx="12" cy="5" r="9" fill="'+colors[(i+2)%3]+'"/><circle cx="-1" cy="5" r="10" fill="#91c96a"/></g>';
- }
- function aerialFlower(x,y,i){
-  const c=['#f9a8d4','#fff0a6','#e9d5ff','#fff'][i%4];
-  return '<g class="aerial-plant" transform="translate('+x+' '+y+')"><circle r="8" fill="'+c+'" opacity=".95"/><circle cx="0" cy="-7" r="5" fill="'+c+'"/><circle cx="7" cy="0" r="5" fill="'+c+'"/><circle cy="7" r="5" fill="'+c+'"/><circle cx="-7" r="0" r="5" fill="'+c+'"/><circle r="3" fill="#f6c453"/></g>';
- }
- // Keep plant placement away from the centre of the water.
- const usable=spots.filter(p=>Math.hypot((p[0]-450)/1.2,p[1]-270)>85);
- for(let i=0;i<shrubs;i++){const p=usable[(i*7+2)%usable.length];scene+=aerialShrub(p[0],p[1],i)}
- for(let i=0;i<palms;i++){const p=usable[(i*13+11)%usable.length];scene+=aerialPalm(p[0],p[1],i)}
- for(let i=0;i<flowers;i++){const p=usable[(i*17+5)%usable.length];scene+=aerialFlower(p[0],p[1],i)}
- // Drone camera overlay: framing corners, crosshair, telemetry and moving scan.
- scene+='<g class="drone-hud" fill="none" stroke="#e6fff2" stroke-width="2" opacity=".82">'+
- '<path d="M22 62V24H60 M840 24H878V62 M22 458V496H60 M840 496H878V458"/>'+
- '<path d="M438 260h24 M450 248v24" stroke-width="1.5"/><circle cx="450" cy="260" r="17" stroke-dasharray="3 5" stroke-width="1"/>'+
- '</g><g class="drone-label" fill="#f3fff5" font-family="Arial,sans-serif"><text x="35" y="48" font-size="15" font-weight="700">ADEL • OASIS CAM</text><text x="35" y="70" font-size="10">LIVE AERIAL VIEW · 90 M</text><text x="865" y="48" text-anchor="end" font-size="14">● REC</text><text x="865" y="70" text-anchor="end" font-size="10">'+palms+' PALMS · '+plants+' PLANTS</text><text x="35" y="480" font-size="11">N ↑</text><text x="865" y="480" text-anchor="end" font-size="11">DRONE VIEW 4K</text></g>'+
- '<path class="drone-scan" d="M25 115H875" stroke="#d9fff0" stroke-width="2" opacity=".45"/>'+
- '<g class="drone-mark" transform="translate(770 105)" stroke="#eafff3" fill="none" stroke-width="2"><path d="M-15 0h30l-5 8h-20z M-8 -3l-10 -9 M8 -3l10 -9 M-20 -13h8 M12 -13h8" /><circle cx="-18" cy="-13" r="5"/><circle cx="18" cy="-13" r="5"/></g>';
- $('gardenSvg').setAttribute('viewBox','0 0 900 520');
- $('gardenSvg').innerHTML=scene;
+ '<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#56a8bd"/><stop offset=".58" stop-color="#b8d9cf"/><stop offset="1" stop-color="#f4d5a5"/></linearGradient>'+
+ '<radialGradient id="sunGlow"><stop stop-color="#fff5c5" stop-opacity=".95"/><stop offset=".45" stop-color="#fff1bf" stop-opacity=".28"/><stop offset="1" stop-color="#fff1bf" stop-opacity="0"/></radialGradient>'+
+ '<linearGradient id="dune" x2="0" y2="1"><stop stop-color="#e7b879"/><stop offset="1" stop-color="#a96c49"/></linearGradient>'+
+ '<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#8fbd68"/><stop offset="1" stop-color="#315f3d"/></linearGradient>'+
+ '<linearGradient id="path" x2="0" y2="1"><stop stop-color="#e7c995"/><stop offset="1" stop-color="#a97854"/></linearGradient>'+
+ '<linearGradient id="trunk" x2="1" y2="0"><stop stop-color="#493526"/><stop offset=".45" stop-color="#806044"/><stop offset="1" stop-color="#342a25"/></linearGradient>'+
+ '<radialGradient id="pond"><stop stop-color="#c1f3df"/><stop offset=".55" stop-color="#49b9b0"/><stop offset="1" stop-color="#176c70"/></radialGradient>'+
+ '<filter id="softBlur"><feGaussianBlur stdDeviation="10"/></filter><filter id="treeShadow"><feGaussianBlur stdDeviation="8"/></filter>'+
+ '<filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+ '</defs><rect width="900" height="520" fill="url(#sky)"/>'+
+ '<circle cx="105" cy="82" r="92" fill="url(#sunGlow)"/><circle cx="105" cy="82" r="20" fill="#fff1b9" opacity=".8"/>'+
+ '<g opacity=".18" stroke="#fff" stroke-width="2"><path d="M0 178Q240 160 490 178T900 166"/><path d="M0 205Q260 187 520 203T900 194"/><path d="M0 226Q230 215 470 225T900 218"/></g>'+
+ '<path d="M0 280L95 236 145 259 210 220 278 270 355 232 420 268 500 225 570 275 660 231 730 263 815 220 900 252V520H0Z" fill="#c17d54" opacity=".48"/>'+
+ '<path d="M0 322Q130 258 270 310T540 292T900 302V520H0Z" fill="url(#dune)"/>'+
+ '<path d="M0 348Q160 290 310 344T620 330T900 337" fill="none" stroke="#f8d7a4" stroke-width="3" opacity=".8"/>'+
+ '<path d="M0 390Q180 337 340 384T670 372T900 382V520H0Z" fill="#b77c50"/>'+
+ '<path d="M0 422Q160 385 320 418T640 410T900 418" fill="none" stroke="#e9b77d" stroke-width="2" opacity=".55"/>'+
+ '<g opacity=".92"><path d="M680 296l28 -90 23 25 21 -73 30 88 34 -30 20 80Z" fill="#b95d3c"/><path d="M708 294l23 -63 15 18 18 -59 17 74Z" fill="#e58a51"/><path d="M600 305l20 -57 17 15 19 -38 24 83Z" fill="#a94f3b"/></g>'+
+ '<g fill="#4d8c49" stroke="#8abf61" stroke-width="2"><path d="M125 325Q119 265 126 216Q133 267 137 325Z"/><path d="M130 253Q87 211 84 235Q110 239 130 260Q95 185 115 189Q132 217 135 255Q154 190 170 204Q165 236 137 261Q184 224 188 247Q160 260 137 268Z"/><path d="M270 333Q268 307 270 288Q278 309 278 333Z"/><path d="M272 306Q247 284 245 298Q259 300 273 311Q270 279 280 282Q284 296 278 311Q298 288 304 300Q292 310 279 315Z"/></g>'+
+ '<path d="M0 455Q130 420 245 450T480 432T700 444T900 430V520H0Z" fill="url(#grass)"/>'+
+ '<path d="M0 477Q130 440 250 472T500 452T730 465T900 452" fill="none" stroke="#c8df91" stroke-width="3" opacity=".7"/>'+
+ '<path d="M390 520Q420 464 440 430Q460 395 430 363Q400 330 430 300Q460 272 480 250" fill="none" stroke="#73513d" stroke-width="76" opacity=".25"/>'+
+ '<path d="M390 520Q420 464 440 430Q460 395 430 363Q400 330 430 300Q460 272 480 250" fill="none" stroke="url(#path)" stroke-width="64"/>'+
+ '<path d="M390 520Q420 464 440 430Q460 395 430 363Q400 330 430 300Q460 272 480 250" fill="none" stroke="#f6dfb4" stroke-width="2" stroke-dasharray="3 13" opacity=".7"/>'+
+ '<g fill="none" stroke="#d7edb0" stroke-width="5" opacity=".85"><path d="M300 392Q365 372 425 386"/><path d="M340 352Q395 333 451 346"/><path d="M375 313Q425 298 470 310"/><path d="M410 277Q455 264 493 274"/></g>'+
+ '<ellipse cx="505" cy="405" rx="88" ry="25" fill="#174d46" opacity=".28" filter="url(#treeShadow)"/>'+
+ '<ellipse cx="505" cy="400" rx="'+(35+waterLevel*60)+'" ry="'+(10+waterLevel*14)+'" fill="url(#pond)" opacity="'+(.25+waterLevel*.72)+'" stroke="#c9f8df" stroke-width="2" class="water-body"/>'+
+ '<g class="water-ripple" fill="none" stroke="#e2fff0" opacity=".65"><path d="M460 399q30 -9 60 0t45 0"/><path d="M475 408q22 -6 44 0t34 0"/></g>'+
+ '<g opacity=".95"><path d="M760 470Q730 350 758 225Q775 154 720 91Q798 124 805 207Q827 305 805 470Z" fill="url(#trunk)" stroke="#4b3929" stroke-width="4"/><path d="M774 245Q690 175 626 114Q692 125 775 202Q828 120 884 94Q850 170 796 256" fill="none" stroke="#60452e" stroke-width="26" stroke-linecap="round"/><path d="M778 258Q680 218 610 191M786 220Q838 183 895 166" fill="none" stroke="#79583b" stroke-width="13" stroke-linecap="round"/></g>'+
+ '<g fill="#315e3d" opacity=".95"><path d="M590 119Q620 24 720 45Q760 -10 836 34Q920 25 900 138Q860 176 790 130Q735 185 680 143Q615 170 590 119Z"/><path d="M700 82Q740 5 805 26Q850 -4 900 60Q875 115 820 110Q760 143 700 82Z" fill="#477c4c"/></g>'+
+ '<g fill="#f3a9d0" filter="url(#glow)" opacity=".92"><circle cx="650" cy="82" r="24"/><circle cx="694" cy="54" r="29"/><circle cx="743" cy="82" r="33"/><circle cx="794" cy="51" r="28"/><circle cx="844" cy="83" r="34"/><circle cx="885" cy="112" r="25"/><circle cx="738" cy="126" r="24"/><circle cx="808" cy="129" r="31"/></g>'+
+ '<g fill="#ffe4f2" opacity=".8"><circle cx="650" cy="82" r="8"/><circle cx="694" cy="54" r="9"/><circle cx="743" cy="82" r="10"/><circle cx="794" cy="51" r="9"/><circle cx="844" cy="83" r="10"/><circle cx="885" cy="112" r="8"/></g>'+
+ '<g stroke="#7caa63" stroke-width="3" opacity=".8"><path d="M680 130q-15 35 -5 76M715 130q-4 42 13 65M840 132q-15 42 -6 70M875 140q-5 30 9 54"/></g>'+
+ '<g fill="#3c7448"><path d="M40 405Q5 355 34 319Q65 348 59 399Z"/><path d="M55 410Q60 350 96 334Q103 382 68 414Z"/><path d="M85 421Q103 368 139 371Q129 414 92 430Z"/><path d="M820 410Q804 348 838 322Q867 371 838 415Z"/><path d="M850 426Q865 365 897 361Q893 412 859 434Z"/></g>'+
+ '<g fill="#f8a6d2" opacity=".96"><circle cx="82" cy="454" r="17"/><circle cx="105" cy="446" r="12"/><circle cx="128" cy="461" r="15"/><circle cx="835" cy="450" r="18"/><circle cx="865" cy="442" r="13"/><circle cx="790" cy="465" r="12"/></g>'+
+ '<g fill="#fff0bd"><circle cx="82" cy="454" r="5"/><circle cx="105" cy="446" r="4"/><circle cx="128" cy="461" r="4"/><circle cx="835" cy="450" r="5"/><circle cx="865" cy="442" r="4"/></g>'+
+ '<g fill="#fff" opacity=".42" filter="url(#softBlur)"><ellipse cx="490" cy="215" rx="210" ry="35"/><ellipse cx="300" cy="270" rx="160" ry="22"/></g>';
+ // A small heart-shaped flowering tree and distant pink crown trees.
+ scene+='<g><path d="M490 345Q482 300 492 258" stroke="#49382a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M490 285Q450 252 451 224Q454 194 481 208Q493 214 499 229Q516 199 541 211Q569 233 536 260Z" fill="#d978b3"/><path d="M490 285Q468 249 462 228M493 260Q516 231 541 218" stroke="#5d4834" stroke-width="6" fill="none"/></g>'+
+ '<g fill="#c77fbd"><circle cx="230" cy="292" r="27"/><circle cx="230" cy="270" r="21"/><circle cx="230" cy="310" r="19"/><circle cx="575" cy="270" r="31"/><circle cx="575" cy="246" r="22"/><circle cx="575" cy="293" r="22"/></g>'+
+ '<g fill="#f7badb"><circle cx="220" cy="270" r="6"/><circle cx="239" cy="286" r="7"/><circle cx="570" cy="252" r="7"/><circle cx="590" cy="275" r="6"/></g>';
+ // Desert cactus silhouettes and tiny distant succulents remain visible at the oasis edge.
+ scene+='<g fill="#55934b" stroke="#9bc96a" stroke-width="2"><path d="M125 420Q119 368 125 326Q132 310 139 327L141 363Q160 340 168 355Q172 373 144 380L145 420Z"/><path d="M190 425Q186 399 190 379Q198 369 204 381L205 398Q220 384 227 396Q230 407 207 411L208 425Z"/></g>';
+ // Dhikr-driven plants grow into the scene; count is capped to keep mobile rendering smooth.
+ const plantSpots=[];for(let i=0;i<Math.min(220,shrubs+palms+flowers);i++){const x=35+(i*67)%830,y=425+((i*29)%75);plantSpots.push([x,y,i])}
+ for(let i=0;i<shrubs;i++){const p=plantSpots[i];const x=p[0],y=p[1];scene+='<g class="aerial-plant" transform="translate('+x+' '+y+')"><ellipse cy="2" rx="12" ry="5" fill="#173c2b" opacity=".3"/><circle cx="-7" cy="-7" r="8" fill="#5b9b50"/><circle cx="2" cy="-12" r="10" fill="#8fc56a"/><circle cx="10" cy="-5" r="7" fill="#477e43"/></g>'}
+ for(let i=0;i<palms;i++){const p=plantSpots[(shrubs+i)%plantSpots.length],x=p[0],y=p[1],s=.45+(i%4)*.1;scene+='<g class="aerial-plant" transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0Q-2 -24 0 -43" stroke="#95623b" stroke-width="5" fill="none"/><g fill="#478a48" stroke="#9bc76a" stroke-width="1.5"><path d="M0 -42Q-35 -75 -45 -54Q-20 -57 0 -40Q-18 -81 -5 -84Q7 -66 2 -40Q28 -80 43 -65Q23 -48 2 -39Q50 -51 52 -31Q23 -35 0 -40Z"/></g></g>'}
+ for(let i=0;i<flowers;i++){const p=plantSpots[(shrubs+palms+i)%plantSpots.length],x=p[0],y=p[1],c=['#f5a6d2','#fff0bb','#e7c8ff','#ff8e9e'][i%4];scene+='<g class="aerial-plant" transform="translate('+x+' '+y+')"><path d="M0 0v-13" stroke="#477c43" stroke-width="2"/><g fill="'+c+'"><circle cy="-17" r="5"/><circle cx="-6" cy="-13" r="5"/><circle cx="6" cy="-13" r="5"/><circle cy="-9" r="5"/></g><circle cy="-13" r="2.5" fill="#ffe08a"/></g>'}
+ // Fine drifting light particles create the misty, luminous garden depth.
+ for(let i=0;i<24;i++){const x=(i*83+31)%890,y=130+(i*47)%260;scene+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%3+1)+'" fill="#fff7d6" opacity="'+(.22+(i%4)*.1)+'"><animate attributeName="opacity" values=".15;.75;.15" dur="'+(3+i%4)+'s" repeatCount="indefinite"/></circle>'}
+ scene+='<g fill="none" stroke="#e9fff0" stroke-width="2" opacity=".75"><path d="M20 50V20H52M848 20H880V52M20 468V500H52M848 500H880V468"/><circle cx="450" cy="260" r="14" stroke-dasharray="3 5"/></g>'+
+ '<g fill="#f4fff5" font-family="Arial,sans-serif" opacity=".9"><text x="35" y="43" font-size="13" font-weight="700">ADEL • DREAM GARDEN</text><text x="865" y="43" text-anchor="end" font-size="11">● LIVE</text><text x="865" y="482" text-anchor="end" font-size="10">'+palms+' PALMS · '+plants+' PLANTS</text></g>';
+ $('gardenSvg').setAttribute('viewBox','0 0 900 520');$('gardenSvg').innerHTML=scene;
  $('totalDhikr').textContent=all.toLocaleString('ar');$('todayDhikr').textContent=dhikrToday().toLocaleString('ar');$('gardenPlants').textContent=plants.toLocaleString('ar');
  $('gardenPercent').textContent=percent+'%';$('gardenProgress').style.width=percent+'%';
  $('gardenLevel').textContent=all===0?'أرض تنتظر ذكرك':all<100?'بداية الواحة':all<500?'واحة تتوسع':'واحة عامرة';
- $('gardenCaption').textContent=all===0?'منظور الدرون: ابدأ أول ذكر لتبدأ الواحة بالنمو': 'تصوير جوي مباشر لحديقتك · '+palms+' نخلة · '+shrubs+' شجيرة · '+flowers+' زهرة'+(waterLevel>0?' · بركة ماء تتسع':'');
+ $('gardenCaption').textContent=all===0?'حديقة الأحلام: ابدأ ذكرك لتبدأ الحياة بالنمو':'حديقتك تنمو بذكرك · '+palms+' نخلة · '+shrubs+' شجيرة · '+flowers+' زهرة'+(waterLevel>0?' · بركة ماء تتسع':'');
  $('dhikrGrid').innerHTML=DHIKR_ITEMS.map(item=>'<div class="dhikr-card"><div class="dhikr-copy"><b>'+item.name+'</b><small>'+item.phrase+' · '+item.effect+'</small><div class="dhikr-count">'+(Number(dhikrState.daily[item.id])||0).toLocaleString('ar')+'</div></div><button type="button" data-dhikr="'+item.id+'">اذكر الله</button></div>').join('');
 }
 $('dhikrGrid').onclick=e=>{const button=e.target.closest('[data-dhikr]');if(!button)return;syncDhikrDay();const id=button.dataset.dhikr;dhikrState.total[id]=(Number(dhikrState.total[id])||0)+1;dhikrState.daily[id]=(Number(dhikrState.daily[id])||0)+1;saveDhikr();renderGarden();if(id==='istighfar')dhikrRainCue();if(navigator.vibrate)navigator.vibrate(12);const item=DHIKR_ITEMS.find(x=>x.id===id);const total=dhikrState.total[id];if(total%10===0)toast(item.name+': اكتمل 10 أذكار إضافية — انظر إلى حديقتك 🌱')};
