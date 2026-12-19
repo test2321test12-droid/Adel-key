@@ -189,8 +189,8 @@ function flower(x,y,color){return '<g class="plant" transform="translate('+x+' '
 function renderGarden(){
  syncDhikrDay();
  const ist=Number(dhikrState.total.istighfar)||0,tas=Number(dhikrState.total.tasbih)||0,other=dhikrTotal()-ist-tas;
- const shrubs=Math.min(24,Math.floor(ist/10)),palms=Math.min(16,Math.floor(tas/10)),flowers=Math.min(30,Math.floor(other/10));
- const all=dhikrTotal(),plants=shrubs+palms+flowers,percent=Math.min(100,Math.round(all/500*100));
+ const shrubs=Math.min(24,Math.floor(ist/10)),palms=Math.min(16,tas),flowers=Math.min(30,Math.floor(other/10));
+ const all=dhikrTotal(),plants=Math.floor(ist/10)+tas+Math.floor(other/10),percent=Math.min(100,Math.round(all/500*100));
  let scene='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172b43"/><stop offset="1" stop-color="#668078"/></linearGradient><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#d8b478"/><stop offset="1" stop-color="#a97845"/></linearGradient></defs><rect width="900" height="300" fill="url(#sky)"/><circle cx="135" cy="68" r="36" fill="#ffe9a4"/><path d="M0 170 Q170 115 340 177 T680 165 T900 155 V300 H0Z" fill="#d7b17a"/><path d="M0 218 Q190 170 360 218 T700 205 T900 218 V300 H0Z" fill="url(#sand)"/><path d="M0 255 Q180 225 360 255 T720 245 T900 255 V300 H0Z" fill="'+(all>20?'#6e984b':'#b7834e')+'" opacity=".9"/>';
  const positions=[[80,245],[150,252],[225,237],[300,250],[380,244],[470,253],[560,239],[650,250],[745,243],[830,253],[115,210],[270,210],[430,215],[590,210],[770,212],[185,270],[345,272],[515,270],[685,272],[850,270],[45,275],[900,275],[720,190],[340,190]];
  for(let i=0;i<shrubs;i++){const [x,y]=positions[i%positions.length];scene+=plantShrub(x,y,.65+(i%3)*.15)}
@@ -200,7 +200,7 @@ function renderGarden(){
  $('totalDhikr').textContent=all.toLocaleString('ar');$('todayDhikr').textContent=dhikrToday().toLocaleString('ar');$('gardenPlants').textContent=plants.toLocaleString('ar');
  $('gardenPercent').textContent=percent+'%';$('gardenProgress').style.width=percent+'%';
  $('gardenLevel').textContent=all===0?'أرض تنتظر ذكرك':all<100?'أول البراعم':all<500?'حديقة تنمو':'واحة عامرة';
- $('gardenCaption').textContent=all===0?'ابدأ أول ذكر… وسترى أرضك تنبض بالحياة':palms?'كبرت حديقتك: '+palms+' نخلة و'+shrubs+' شجيرة':'بدأت أرضك تخضرّ: '+shrubs+' شجيرة و'+flowers+' زهرة';
+ $('gardenCaption').textContent=all===0?'ابدأ أول ذكر… وسترى أرضك تنبض بالحياة':palms?'كبرت حديقتك: '+tas+' تسبيحة غرست نخلة، و'+Math.floor(ist/10)+' شجيرة':'بدأت أرضك تخضرّ: '+shrubs+' شجيرة و'+flowers+' زهرة';
  $('dhikrGrid').innerHTML=DHIKR_ITEMS.map(item=>'<div class="dhikr-card"><div class="dhikr-copy"><b>'+item.name+'</b><small>'+item.phrase+' · '+item.effect+'</small><div class="dhikr-count">'+(Number(dhikrState.daily[item.id])||0).toLocaleString('ar')+'</div></div><button type="button" data-dhikr="'+item.id+'">اذكر الله</button></div>').join('');
 }
 $('dhikrGrid').onclick=e=>{const button=e.target.closest('[data-dhikr]');if(!button)return;syncDhikrDay();const id=button.dataset.dhikr;dhikrState.total[id]=(Number(dhikrState.total[id])||0)+1;dhikrState.daily[id]=(Number(dhikrState.daily[id])||0)+1;saveDhikr();renderGarden();if(navigator.vibrate)navigator.vibrate(12);const item=DHIKR_ITEMS.find(x=>x.id===id);const total=dhikrState.total[id];if(total%10===0)toast(item.name+': اكتمل 10 أذكار إضافية — انظر إلى حديقتك 🌱')};
