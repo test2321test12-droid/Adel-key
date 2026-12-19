@@ -43,7 +43,8 @@ footer{text-align:center;color:#716b8c;font-size:11px;margin-top:23px}.toast{pos
 const KEY='adel-taskflow-v2';let tasks=[];try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){tasks=[]}let filter='all',currentView='tasksView',timerMode='focus',timerSeconds=25*60,timerTotal=25*60,timerRunning=false,timerEnd=0,timerInterval=null,selectedTaskId=null,notified=new Set();
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 const dateKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const localDateTime=d=>new Date(d).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});\nconst durationLabel=m=>{const h=(Number(m)||60)/60;return Number.isInteger(h)?h+' ساعة':h.toLocaleString('ar',{maximumFractionDigits:2})+' ساعة'};
+const localDateTime=d=>new Date(d).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+const durationLabel=m=>{const h=(Number(m)||60)/60;return Number.isInteger(h)?h+' ساعة':h.toLocaleString('ar',{maximumFractionDigits:2})+' ساعة'};
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function updateClock(){const d=new Date();$('today').textContent=d.toLocaleDateString('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('clock').textContent=d.toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('timezone').textContent='منطقتك الزمنية: '+(Intl.DateTimeFormat().resolvedOptions().timeZone||'توقيت الجهاز')+' · '+d.toLocaleTimeString();}updateClock();setInterval(updateClock,1000);
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(tasks));render()};
