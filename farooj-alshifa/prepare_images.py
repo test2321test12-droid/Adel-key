@@ -2,10 +2,14 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 IMAGE_DIR = Path("farooj-alshifa/images")
-MAX_EDGE = 1800
-QUALITY = 84
+MAX_EDGE = 1900
+QUALITY = 86
 
-for source in sorted(IMAGE_DIR.glob("IMG_480[1-9].png")):
+# Convert every supplied source image (including the earlier logo / restaurant
+# assets) to an optimized WebP while preserving its original aspect ratio.
+for source in sorted(IMAGE_DIR.iterdir()):
+    if source.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
+        continue
     with Image.open(source) as opened:
         image = ImageOps.exif_transpose(opened)
         if image.mode not in ("RGB", "RGBA"):
