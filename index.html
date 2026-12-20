@@ -59,7 +59,37 @@ body:after{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none;o
 @keyframes ringDrift{0%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(180deg) translateY(-24px)}100%{transform:rotate(360deg) translateY(0)}}
 .wrap{z-index:1}
 @media(prefers-reduced-motion:reduce){body:after,.orb,.ambient-ring{animation:none!important}}
-</style></head>
+</style><style>
+/* High-visibility ambient motion + scroll-reactive depth */
+:root{--scroll-shift:0px;--scroll-glow:0}
+body{background-attachment:fixed;isolation:isolate}
+body:after{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;opacity:.62;
+ background:
+ radial-gradient(ellipse at 18% calc(16% + var(--scroll-shift)*.12),#a855f755 0,transparent 25%),
+ radial-gradient(ellipse at 84% calc(48% - var(--scroll-shift)*.09),#06b6d455 0,transparent 27%),
+ radial-gradient(ellipse at 52% calc(90% + var(--scroll-shift)*.06),#ec489955 0,transparent 24%);
+ filter:blur(24px);transform:translate3d(0,calc(var(--scroll-shift)*-.035),0) scale(1.08);
+ transition:opacity .35s;animation:ambientFlow 13s ease-in-out infinite alternate}
+@keyframes ambientFlow{0%{transform:translate3d(-2%,1%,0) scale(1.02) rotate(-2deg)}100%{transform:translate3d(2%,-2%,0) scale(1.13) rotate(3deg)}}
+.orb{opacity:.34;filter:blur(58px);will-change:transform;transition:filter .5s,opacity .5s}
+.orb.one{width:340px;height:340px;background:radial-gradient(circle,#c084fc 0,#9333ea88 42%,transparent 72%)}
+.orb.two{width:310px;height:310px;background:radial-gradient(circle,#22d3ee 0,#0891b288 42%,transparent 72%)}
+.ambient-ring{position:fixed;z-index:-1;pointer-events:none;border:1px solid #c4b5fd24;border-radius:50%;width:38vw;height:38vw;min-width:240px;min-height:240px;max-width:650px;max-height:650px;left:-12vw;top:22vh;box-shadow:0 0 70px #a78bfa18,inset 0 0 60px #a78bfa0c;animation:ringDrift 18s ease-in-out infinite alternate}
+.ambient-ring.ring-b{width:29vw;height:29vw;left:auto;right:-10vw;top:62vh;border-color:#67e8f925;animation-duration:23s;animation-delay:-8s}
+@keyframes ringDrift{0%{transform:translate3d(-3vw,-3vh,0) rotate(0deg) scale(.9)}100%{transform:translate3d(7vw,8vh,0) rotate(34deg) scale(1.12)}}
+.scroll-reveal{opacity:.12;transform:translate3d(0,42px,0) scale(.975);filter:saturate(.7);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1),filter .8s}
+.scroll-reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:saturate(1)}
+body.scroll-down .scroll-reveal.is-visible{--direction-glow:#a78bfa}
+body.scroll-up .scroll-reveal.is-visible{--direction-glow:#67e8f9}
+.scroll-reveal.is-visible{box-shadow:0 12px 38px #03020c55,0 0 28px color-mix(in srgb,var(--direction-glow,#a78bfa) 13%,transparent)}
+.stat.scroll-reveal,.panel.scroll-reveal,.hero.scroll-reveal{transition-delay:var(--reveal-delay,0ms)}
+.task.scroll-reveal{transform:translate3d(0,22px,0);transition-duration:.55s}
+.task.scroll-reveal.is-visible{transform:translate3d(0,0,0)}
+body.scroll-down .orb.one{filter:blur(48px) brightness(1.35)}
+body.scroll-up .orb.two{filter:blur(48px) brightness(1.4)}
+@media(prefers-reduced-motion:reduce){body:after,.ambient-ring{animation:none!important}.scroll-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
+</style>
+</head>
 <body><div class="orb one"></div><div class="orb two"></div><div class="ambient-ring ring-a"></div><div class="ambient-ring ring-b"></div><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">A</div><div><h1>Adel TaskFlow</h1><p>مساحتك الخاصة للتركيز والإنجاز</p></div></div><div class="top-right"><div class="today"><div id="today"></div><div class="clock" id="clock">--:--:--</div></div><button class="btn secondary small" id="installApp">تثبيت التطبيق ⬇</button><button class="btn secondary small" id="enableNotifications">تفعيل التنبيهات 🔔</button></div></header>
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> YOUR DAILY MOMENTUM</div><h2>كل إنجاز يبدأ <span class="gradient-text">بخطوة.</span></h2><p id="greeting">رتّب يومك، ركّز، واترك إنجازاتك تتحدث.</p></div><div class="hero-art"><span class="star s1">✦</span><span class="star s2">✧</span><div class="planet"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 33.5 27 43l21-24" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 5 38 11 47 10 48 19 55 25 51 33 54 42 46 47 43 56 34 54 26 59 20 52 11 51 10 42 4 35 9 27 7 18 16 15 21 7 29 10Z" stroke="#EDE9FE" stroke-width="2" opacity=".65"/></svg></div></div></section>
