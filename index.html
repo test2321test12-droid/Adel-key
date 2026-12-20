@@ -89,6 +89,50 @@ body.scroll-down .orb.one{filter:blur(48px) brightness(1.35)}
 body.scroll-up .orb.two{filter:blur(48px) brightness(1.4)}
 @media(prefers-reduced-motion:reduce){body:after,.ambient-ring{animation:none!important}.scroll-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
 </style>
+<style id="arabic-typography-fix">
+/* Arabic shaping and horizontal text safety */
+html[lang="ar"],html[lang="ar"] body{
+  direction:rtl;
+  writing-mode:horizontal-tb;
+  text-orientation:mixed;
+}
+html[lang="ar"] body,
+html[lang="ar"] body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon){
+  writing-mode:horizontal-tb !important;
+  text-orientation:mixed;
+  unicode-bidi:normal;
+  word-break:normal !important;
+  overflow-wrap:break-word !important;
+  letter-spacing:normal;
+}
+html[lang="ar"] button,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea{
+  font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  direction:rtl;
+  text-align:right;
+}
+html[lang="ar"] .timer,
+html[lang="ar"] .clock,
+html[lang="ar"] [dir="ltr"]{
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+html[lang="ar"] .taskbody,
+html[lang="ar"] .tasktitle,
+html[lang="ar"] .meta,
+html[lang="ar"] .brand,
+html[lang="ar"] .hero-copy,
+html[lang="ar"] .panel,
+html[lang="ar"] .sidebox,
+html[lang="ar"] .notice-status,
+html[lang="ar"] .reminder-item,
+html[lang="ar"] .dhikr-copy{
+  min-width:0;
+  text-align:right;
+}
+</style>
 </head>
 <body><div class="orb one"></div><div class="orb two"></div><div class="ambient-ring ring-a"></div><div class="ambient-ring ring-b"></div><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">A</div><div><h1>Adel TaskFlow</h1><p>مساحتك الخاصة للتركيز والإنجاز</p></div></div><div class="top-right"><div class="today"><div id="today"></div><div class="clock" id="clock">--:--:--</div></div><button class="btn secondary small" id="installApp">تثبيت التطبيق ⬇</button><button class="btn secondary small" id="enableNotifications">تفعيل التنبيهات 🔔</button></div></header>
