@@ -307,4 +307,41 @@ installButton.onclick=async()=>{
 };
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>console.log('TaskFlow offline support ready')).catch(err=>console.warn('Service worker:',err)))}
 
+</script>
+<style>
+.task-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.task-controls .btn{font-size:11px;padding:6px 9px}
+.task-count{font-weight:800;color:#67e8f9;font-variant-numeric:tabular-nums}
+.task-state{font-size:10px;color:#bef264}
+#completionDialog textarea{width:100%;min-height:85px;background:#0e0b1d;color:white;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+#completionDialog input[type=range]{width:100%;accent-color:#a78bfa}
+</style>
+<dialog id="completionDialog"><form id="completionForm"><h3>تقييم المهمة</h3><p id="completionName" class="help"></p><label>نسبة الإنجاز: <b id="completionValue">0%</b></label><input id="completionRange" type="range" min="0" max="100" step="5" value="0"><label>ماذا أنجزت؟ وما الذي بقي؟ وملاحظاتك؟</label><textarea id="completionNotes" placeholder="سجّل إنجازك، الصعوبات، وما ستطوره في المرة القادمة."></textarea><div class="modal-actions"><button class="btn" type="submit">حفظ التقييم</button><button class="btn secondary" type="button" id="completionLater">لاحقاً</button></div></form></dialog>
+<script>
+(()=>{
+const $id=id=>document.getElementById(id);
+let reviewId=null,activeId=null,tick=null;
+const originalMarkup=taskMarkup;
+const fmt=n=>{n=Math.max(0,Math.ceil(n));return String(Math.floor(n/3600)).padStart(2,'0')+':'+String(Math.floor(n%3600/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+const remaining=t=>t.timerStatus==='paused'?Math.max(0,t.timerRemaining||0):t.timerStatus==='running'&&t.timerEndsAt?Math.max(0,Math.ceil((t.timerEndsAt-Date.now())/1000)):(Number(t.duration)||60)*60;
+const start=t=>t.dueAt?new Date(t.dueAt).getTime():null;
+const end=t=>start(t)==null?null:start(t)+(Number(t.duration)||60)*60000;
+const time=t=>start(t)==null?'غير محدد':new Date(start(t)).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})+' – '+new Date(end(t)).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
+function review(id){const t=tasks.find(x=>x.id===id);if(!t)return;reviewId=id;$id('completionName').textContent='المهمة: '+t.title+' · الوقت المحدد: '+time(t);$id('completionRange').value=t.completionPercent||0;$id('completionValue').textContent=$id('completionRange').value+'%';$id('completionNotes').value=t.completionNotes||'';$id('completionDialog').showModal()}
+$id('completionRange').oninput=()=>$id('completionValue').textContent=$id('completionRange').value+'%';
+$id('completionLater').onclick=()=>$id('completionDialog').close();
+$id('completionForm').onsubmit=e=>{e.preventDefault();const t=tasks.find(x=>x.id===reviewId);if(!t)return;t.completionPercent=Number($id('completionRange').value);t.completionNotes=$id('completionNotes').value.trim();t.reviewedAt=new Date().toISOString();t.done=t.completionPercent===100;t.completedAt=t.done?t.reviewedAt:null;t.timerStatus='finished';$id('completionDialog').close();save();toast('تم حفظ التقييم: '+t.completionPercent+'%')};
+taskMarkup=function(t,withActions){let html=originalMarkup(t,withActions);const status=t.timerStatus||'idle';const label=status==='running'?'المؤقت يعمل':status==='paused'?'متوقف مؤقتاً':status==='finished'?'انتهى الوقت':'جاهز';const button=status==='running'?'إيقاف مؤقت':'ابدأ المؤقت';const controls='<div class="task-controls"><span class="task-state">'+label+'</span><span class="task-count" data-task-count="'+t.id+'">'+fmt(remaining(t))+'</span><button type="button" class="btn" data-task-start="'+t.id+'">'+button+'</button>'+(status!=='idle'?'<button type="button" class="btn secondary" data-task-cancel="'+t.id+'">إلغاء المؤقت</button>':'')+'<button type="button" class="btn secondary" data-task-finish="'+t.id+'">إنهاء وتقييم</button>'+(t.completionPercent!=null?'<button type="button" class="btn secondary" data-task-review="'+t.id+'">تعديل التقييم</button>':'')+'</div>'+(t.dueAt?'<div class="help">الوقت المخطط: '+time(t)+'</div>':'')+(t.completionPercent!=null?'<div class="help">نسبة الإنجاز: '+t.completionPercent+'%'+(t.completionNotes?' · '+String(t.completionNotes).replace(/[<>&]/g,''):'')+'</div>':'');return html.slice(0,-6)+controls+'</div>'};
+function act(id,kind){const t=tasks.find(x=>x.id===id);if(!t)return;if(kind==='start'){if(activeId&&activeId!==id){const other=tasks.find(x=>x.id===activeId);if(other&&other.timerStatus==='running'){if(!confirm('مؤقت مهمة أخرى يعمل. هل توقفه مؤقتاً وتبدأ هذه؟'))return;other.timerRemaining=remaining(other);other.timerStatus='paused';other.timerEndsAt=null;}}if(t.timerStatus==='running'){t.timerRemaining=remaining(t);t.timerStatus='paused';t.timerEndsAt=null;activeId=null}else{const seconds=t.timerStatus==='paused'?remaining(t):(Number(t.duration)||60)*60;t.timerStatus='running';t.timerStartedAt=t.timerStartedAt||new Date().toISOString();t.timerEndsAt=Date.now()+seconds*1000;t.timerRemaining=seconds;activeId=id;runTicker()}save();return}if(kind==='cancel'){if(!confirm('إلغاء مؤقت المهمة وإعادة ضبطه؟'))return;t.timerStatus='idle';t.timerEndsAt=null;t.timerRemaining=null;t.timerStartedAt=null;if(activeId===id)activeId=null;save();return}if(kind==='finish'){t.timerStatus='finished';t.timerEndsAt=null;t.timerRemaining=0;if(activeId===id)activeId=null;save();review(id)}}
+function runTicker(){if(tick)clearInterval(tick);tick=setInterval(()=>{let changed=false;tasks.forEach(t=>{if(t.timerStatus==='running'&&t.timerEndsAt){const left=Math.ceil((t.timerEndsAt-Date.now())/1000);const el=document.querySelector('[data-task-count="'+t.id+'"]');if(el)el.textContent=fmt(left);if(left<=0){t.timerStatus='finished';t.timerEndsAt=null;t.timerRemaining=0;if(activeId===t.id)activeId=null;changed=true;notify('انتهى وقت المهمة',t.title+' — قيّم إنجازك.');review(t.id)}}});if(changed){localStorage.setItem(KEY,JSON.stringify(tasks));render()}},1000)}
+const oldRender=render;
+render=function(){oldRender();document.querySelectorAll('[data-task-start]').forEach(b=>b.onclick=()=>act(b.dataset.taskStart,'start'));document.querySelectorAll('[data-task-cancel]').forEach(b=>b.onclick=()=>act(b.dataset.taskCancel,'cancel'));document.querySelectorAll('[data-task-finish]').forEach(b=>b.onclick=()=>act(b.dataset.taskFinish,'finish'));document.querySelectorAll('[data-task-review]').forEach(b=>b.onclick=()=>review(b.dataset.taskReview));};
+const oldSubmit=$id('taskForm').onsubmit;
+$id('taskForm').onsubmit=e=>{const id=$id('taskId').value,when=$id('due').value,duration=Math.max(.25,Number($id('duration').value)||1)*60;if(when){const a=new Date(when).getTime(),b=a+duration*60000;const clashes=tasks.filter(t=>t.id!==id&&!t.done&&t.dueAt).filter(t=>{const x=new Date(t.dueAt).getTime(),y=x+(Number(t.duration)||60)*60000;return a<y&&b>x});if(clashes.length){const names=clashes.map(t=>t.title+' ('+time(t)+')').join('\n');if(!confirm('تنبيه: يوجد تداخل مع مهمة أخرى:\n'+names+'\n\nهل تريد الحفظ رغم التداخل؟')){e.preventDefault();return}}}oldSubmit.call(this,e)};
+const oldReport=renderProgressReport;
+renderProgressReport=function(){oldReport();const host=document.querySelector('#tasksView .panel');if(host&&!$id('avgTaskProgress')){const d=document.createElement('div');d.className='sidebox';d.innerHTML='<h4>متوسط نسبة إنجاز المهام</h4><b id="avgTaskProgress">—</b>';host.appendChild(d)}const rated=tasks.filter(t=>t.completionPercent!=null);if($id('avgTaskProgress'))$id('avgTaskProgress').textContent=(rated.length?Math.round(rated.reduce((a,t)=>a+t.completionPercent,0)/rated.length):0)+'% · '+rated.length+' تقييمات'};
+const oldCheck=render;
+render();
+runTicker();
+})();
 </script></body></html>
