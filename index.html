@@ -11,9 +11,12 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
 <meta name="description" content="Adel TaskFlow — مساحة ذكية للدراسة والتركيز والمراجعة">
+<link rel="preload" href="./assets/fonts/IBMPlexSansArabic-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./assets/fonts/IBMPlexSansArabic-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <title>Adel TaskFlow — مساحة إنجازك</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('./assets/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('./assets/fonts/IBMPlexSansArabic-Bold.ttf') format('truetype');font-style:normal;font-weight:700 800;font-display:swap}
 :root{color-scheme:dark;--bg:#090817;--panel:rgba(22,20,43,.78);--line:rgba(173,151,255,.16);--text:#f7f4ff;--muted:#a9a2c4;--purple:#a78bfa;--pink:#f472b6;--cyan:#67e8f9;--lime:#bef264;--red:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 12% 8%,#30205c 0,transparent 34%),radial-gradient(ellipse at 92% 38%,#142c4c 0,transparent 32%),var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#c4b5fd .7px,transparent .7px);background-size:27px 27px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
@@ -141,7 +144,7 @@ html[lang="ar"] .dhikr-copy{
 @media(max-width:430px){.yt-study-box{padding:10px}.yt-link-row{gap:6px}.yt-link-row .btn{padding-inline:12px}}
 </style>
 </head>
-<body><div class="orb one"></div><div class="orb two"></div><div class="ambient-ring ring-a"></div><div class="ambient-ring ring-b"></div><div class="wrap">
+<body><div class="orb one"></div><div class="orb two"></div><div class="ambient-ring ring-a"></div><div class="ambient-ring ring-b"></div><div class="wrap" role="main">
 <header class="top"><div class="brand"><div class="logo">A</div><div><h1>Adel TaskFlow</h1><p>مساحتك الخاصة للتركيز والإنجاز</p></div></div><div class="top-right"><div class="today"><div id="today"></div><div class="clock" id="clock">--:--:--</div></div><button class="btn secondary small" id="installApp">تثبيت التطبيق ⬇</button><button class="btn secondary small" id="enableNotifications">تفعيل التنبيهات 🔔</button></div></header>
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> YOUR DAILY MOMENTUM</div><h2>كل إنجاز يبدأ <span class="gradient-text">بخطوة.</span></h2><p id="greeting">رتّب يومك، ركّز، واترك إنجازاتك تتحدث.</p></div><div class="hero-art"><span class="star s1">✦</span><span class="star s2">✧</span><div class="planet"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 33.5 27 43l21-24" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 5 38 11 47 10 48 19 55 25 51 33 54 42 46 47 43 56 34 54 26 59 20 52 11 51 10 42 4 35 9 27 7 18 16 15 21 7 29 10Z" stroke="#EDE9FE" stroke-width="2" opacity=".65"/></svg></div></div></section>
 <section class="stats"><div class="stat"><div class="stat-top"><span>إجمالي المهام</span><span class="stat-icon">▤</span></div><b id="total">0</b></div><div class="stat"><div class="stat-top"><span>مكتملة</span><span class="stat-icon">✓</span></div><b id="completed">0</b></div><div class="stat"><div class="stat-top"><span>قيد التنفيذ</span><span class="stat-icon">◷</span></div><b id="active">0</b></div><div class="stat"><div class="stat-top"><span>متأخرة</span><span class="stat-icon">!</span></div><b id="overdue">0</b></div></section>
