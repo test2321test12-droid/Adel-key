@@ -406,7 +406,13 @@ function renderGarden(){
  $('gardenPercent').textContent=percent+'%';$('gardenProgress').style.width=percent+'%';
  $('gardenLevel').textContent=all===0?'أرض تنتظر ذكرك':all<100?'بداية الواحة':all<500?'واحة تتوسع':'واحة عامرة';
  $('gardenCaption').textContent=all===0?'حديقة الأحلام: ابدأ ذكرك لتبدأ الحياة بالنمو':'حديقتك تنمو بذكرك · '+palms+' نخلة · '+shrubs+' شجيرة · '+flowers+' زهرة'+(waterLevel>0?' · بركة ماء تتسع':'');
- $('dhikrGrid').innerHTML=DHIKR_ITEMS.map(item=>'<div class="dhikr-card"><div class="dhikr-copy"><b>'+item.name+'</b><small>'+item.phrase+' · '+item.effect+'</small><div class="dhikr-count">'+(Number(dhikrState.daily[item.id])||0).toLocaleString('ar')+'</div></div><button type="button" data-dhikr="'+item.id+'">اذكر الله</button></div>').join('');
+ const dhikrGrid=$('dhikrGrid');
+ if(!dhikrGrid.dataset.rendered){
+  dhikrGrid.innerHTML=DHIKR_ITEMS.map(item=>'<div class="dhikr-card"><div class="dhikr-copy"><b>'+item.name+'</b><small>'+item.phrase+' · '+item.effect+'</small><div class="dhikr-count" data-dhikr-count="'+item.id+'">'+(Number(dhikrState.daily[item.id])||0).toLocaleString('ar')+'</div></div><button type="button" data-dhikr="'+item.id+'">اذكر الله</button></div>').join('');
+  dhikrGrid.dataset.rendered='true';
+ }else{
+  DHIKR_ITEMS.forEach(item=>{const count=dhikrGrid.querySelector('[data-dhikr-count="'+item.id+'"]');if(count)count.textContent=(Number(dhikrState.daily[item.id])||0).toLocaleString('ar')});
+ }
 }
 $('dhikrGrid').onclick=e=>{const button=e.target.closest('[data-dhikr]');if(!button)return;syncDhikrDay();const id=button.dataset.dhikr;dhikrState.total[id]=(Number(dhikrState.total[id])||0)+1;dhikrState.daily[id]=(Number(dhikrState.daily[id])||0)+1;saveDhikr();renderGarden();if(id==='istighfar')dhikrRainCue();if(navigator.vibrate)navigator.vibrate(12);const item=DHIKR_ITEMS.find(x=>x.id===id);const total=dhikrState.total[id];if(total%10===0)toast(item.name+': اكتمل 10 أذكار إضافية — انظر إلى حديقتك 🌱')};
 $('resetDhikrToday').onclick=()=>{if(!confirm('تصفير عدادات اليوم فقط؟ سيبقى مجموعك الكلي وحديقتك كما هما.'))return;dhikrState.daily={};dhikrState.date=dateKey();saveDhikr();renderGarden();toast('تم تصفير عداد اليوم، وحديقتك محفوظة 🌿')};
