@@ -425,7 +425,6 @@ function renderGarden(){
 }
 $('dhikrGrid').onclick=e=>{const button=e.target.closest('[data-dhikr]');if(!button)return;syncDhikrDay();const id=button.dataset.dhikr;dhikrState.total[id]=(Number(dhikrState.total[id])||0)+1;dhikrState.daily[id]=(Number(dhikrState.daily[id])||0)+1;saveDhikr();renderGarden();if(id==='istighfar')dhikrRainCue();if(navigator.vibrate)navigator.vibrate(12);const item=DHIKR_ITEMS.find(x=>x.id===id);const total=dhikrState.total[id];if(total%10===0)toast(item.name+': اكتمل 10 أذكار إضافية — انظر إلى حديقتك 🌱')};
 $('resetDhikrToday').onclick=()=>{if(!confirm('تصفير عدادات اليوم فقط؟ سيبقى مجموعك الكلي وحديقتك كما هما.'))return;dhikrState.daily={};dhikrState.date=dateKey();saveDhikr();renderGarden();toast('تم تصفير عداد اليوم، وحديقتك محفوظة 🌿')};
-renderGarden();
 
 function setTimerMode(mode){timerMode=mode;const mins=mode==='focus'?Math.max(1,Math.min(180,Number($('focusMinutes').value)||25)):mode==='short'?5:15;timerTotal=mins*60;timerSeconds=timerTotal;timerRunning=false;clearInterval(timerInterval);$('timerLabel').textContent=mode==='focus'?'وقت التركيز':mode==='short'?'استراحة قصيرة':'استراحة طويلة';$('startTimer').textContent='ابدأ التركيز';document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));updateTimerUI()}
 function updateTimerUI(){const m=Math.floor(timerSeconds/60),s=timerSeconds%60;$('timer').textContent=pad(m)+':'+pad(s);$('timerRing').style.setProperty('--timer-progress',(timerSeconds/timerTotal*100)+'%');$('timerHint').textContent=tasks.find(t=>t.id===selectedTaskId)?.title||(timerMode==='focus'?'جلسة واحدة تصنع فرقاً':'استعد للجلسة التالية')}
@@ -434,7 +433,7 @@ $('startTimer').onclick=()=>{if(timerRunning){timerRunning=false;clearInterval(t
 $('resetTimer').onclick=()=>{timerRunning=false;clearInterval(timerInterval);timerSeconds=timerTotal;$('startTimer').textContent='ابدأ التركيز';updateTimerUI()};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setTimerMode(b.dataset.mode));$('focusMinutes').onchange=()=>{if(timerMode==='focus'&&!timerRunning)setTimerMode('focus')};
 $('testNotification').onclick=()=>{if(!('Notification'in window)){toast('المتصفح لا يدعم الإشعارات');return}if(Notification.permission==='granted')notify('إشعار تجريبي','كل شيء يعمل بشكل جيد! ✨');else requestNotifications()};
-setTimerMode('focus');render();
+setTimerMode('focus');
 
 let deferredInstallPrompt=null;
 const installButton=$('installApp');
