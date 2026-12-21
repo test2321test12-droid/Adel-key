@@ -214,7 +214,7 @@ $('dailyPrayerTasks').addEventListener('change',e=>{
  if(dailyPrayerState.date!==dateKey())dailyPrayerState={date:dateKey(),completed:{}};
  dailyPrayerState.completed[input.dataset.dailyPrayer]=input.checked;
  localStorage.setItem(DAILY_PRAYERS_KEY,JSON.stringify(dailyPrayerState));
- renderDailyPrayers();
+ render();
 });
 
 const localDateTime=d=>new Date(d).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
