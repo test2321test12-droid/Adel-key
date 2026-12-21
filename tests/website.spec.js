@@ -46,7 +46,7 @@ test('task creation, completion review, progress, and persistence work', async (
   await expect(task).toBeVisible();
   await task.locator('[data-check]').check();
   await expect(page.locator('#completionDialog')).toBeVisible();
-  await page.locator('#completionRange').fill('100');
+  await page.locator('#completionRange').evaluate(el => { el.value = '100'; el.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.locator('#completionForm button[type="submit"]').click();
   await expect(task).toHaveClass(/done/);
   await expect(page.locator('#completed')).toHaveText('1');
