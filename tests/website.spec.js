@@ -74,7 +74,7 @@ test('task creation, completion review, progress, and persistence work', async (
   await expect(task).toHaveClass(/done/);
   await expect(page.locator('#completed')).toHaveText('1');
   await page.reload();
-  await expect(page.locator('.task').filter({ hasText: 'Playwright test task' })).toHaveClass(/done/);
+  await expect(page.locator('#tasks .task').filter({ hasText: 'Playwright test task' })).toHaveClass(/done/);
 });
 
 test('Adhkar counters update and survive a refresh', async ({ page }) => {
@@ -83,9 +83,11 @@ test('Adhkar counters update and survive a refresh', async ({ page }) => {
   await expect(counter).toHaveText('0');
   await page.locator('[data-dhikr="istighfar"]').click();
   await expect(counter).toHaveText('1');
+  await page.locator('[data-dhikr="istighfar"]').dblclick();
+  await expect(counter).toHaveText('3');
   await page.reload();
   await page.locator('#nav [data-view="dhikrView"]').click();
-  await expect(page.locator('.dhikr-card').filter({ hasText: 'الاستغفار' }).locator('.dhikr-count')).toHaveText('١');
+  await expect(page.locator('.dhikr-card').filter({ hasText: 'الاستغفار' }).locator('.dhikr-count')).toHaveText('3');
 });
 
 test('mobile widths do not introduce horizontal page overflow', async ({ page }) => {
