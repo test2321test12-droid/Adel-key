@@ -525,9 +525,13 @@ runTicker();
  window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(syncScroll)},{passive:true});
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -7% 0px'});
+  const selector='.hero,.stat,.panel,.task,.sidebox,.ring-wrap,.prayer-time,.dhikr-card,.garden-stat,.notice-status,.reminder-item';
   const watch=el=>{if(el.dataset.motionReady)return;el.dataset.motionReady='1';el.classList.add('scroll-reveal');observer.observe(el)};
-  const scan=()=>document.querySelectorAll('.hero,.stat,.panel,.task,.sidebox,.ring-wrap,.prayer-time,.dhikr-card,.garden-stat,.notice-status').forEach(watch);
-  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+  const scanRoot=root=>{if(!root||root.nodeType!==1)return;if(root.matches(selector))watch(root);root.querySelectorAll(selector).forEach(watch)};
+  scanRoot(document.documentElement);
+  const dynamicRoots=['tasks','reviewTasks','reminderList','prayerTimes','dhikrGrid','categories','weeklyReport'].map(id=>document.getElementById(id)).filter(Boolean);
+  const dynamicObserver=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(scanRoot)));
+  dynamicRoots.forEach(root=>dynamicObserver.observe(root,{childList:true,subtree:true}));
  }
  if(!document.querySelector('.ambient-ring')){const a=document.createElement('div');a.className='ambient-ring ring-a';const b=document.createElement('div');b.className='ambient-ring ring-b';body.append(a,b)}
  syncScroll();
