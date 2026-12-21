@@ -457,4 +457,57 @@ runTicker();
  syncScroll();
 })();
 </script>
+
+<style id="task-layout-fix">
+/* Keep task text wide; put timer controls on their own full-width row. */
+.task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.task > .check {
+  flex: 0 0 18px;
+  width: 18px;
+}
+.task > .taskbody {
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: 100%;
+}
+.task > .taskbody .tasktitle {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-height: 1.8;
+}
+.task > .actions {
+  flex: 0 0 auto;
+  min-width: max-content;
+  margin-inline-start: auto;
+}
+.task > .task-controls {
+  flex: 1 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.task > .task-controls .btn {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+}
+@media (max-width: 430px) {
+  .task { gap: 8px; }
+  .task > .taskbody { flex-basis: calc(100% - 34px); }
+  .task > .actions { margin-inline-start: auto; }
+  .task > .task-controls { gap: 6px; }
+}
+</style>
+
 </body></html>
