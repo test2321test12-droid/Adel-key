@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright');
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
 });
 
 test('application starts without uncaught JavaScript errors', async ({ page }) => {
@@ -60,7 +60,7 @@ test('prayer day rollover archives yesterday without carrying completions forwar
       history: {}
     }));
   });
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('[data-daily-prayer="fajr"]')).not.toBeChecked();
   const history = await page.evaluate(() => JSON.parse(localStorage.getItem('adel-taskflow-daily-prayers-v1')));
   expect(history.history).toBeTruthy();
