@@ -133,6 +133,13 @@ html[lang="ar"] .dhikr-copy{
   text-align:right;
 }
 </style>
+<style id="youtube-review-player">
+.yt-study-box{margin-top:18px;padding:13px;border:1px solid rgba(167,139,250,.2);border-radius:15px;background:linear-gradient(135deg,rgba(167,139,250,.09),rgba(103,232,249,.035));}
+.yt-study-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}.yt-study-head>span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ff003322;color:#ff6b7a;font-size:17px}.yt-study-head b,.yt-study-head small{display:block}.yt-study-head b{font-size:13px}.yt-study-head small{font-size:10px;color:var(--muted);margin-top:3px}
+.yt-link-row{display:flex;gap:8px;align-items:center}.yt-link-row input{min-width:0;flex:1;font-size:12px;direction:ltr;text-align:left}.yt-link-row .btn{flex-shrink:0}.yt-help{margin:7px 0 0}
+.yt-player-wrap{position:relative;width:100%;aspect-ratio:16/9;margin-top:12px;overflow:hidden;border-radius:12px;background:#05040b}.yt-player-wrap[hidden]{display:none}.yt-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:430px){.yt-study-box{padding:10px}.yt-link-row{gap:6px}.yt-link-row .btn{padding-inline:12px}}
+</style>
 </head>
 <body><div class="orb one"></div><div class="orb two"></div><div class="ambient-ring ring-a"></div><div class="ambient-ring ring-b"></div><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">A</div><div><h1>Adel TaskFlow</h1><p>مساحتك الخاصة للتركيز والإنجاز</p></div></div><div class="top-right"><div class="today"><div id="today"></div><div class="clock" id="clock">--:--:--</div></div><button class="btn secondary small" id="installApp">تثبيت التطبيق ⬇</button><button class="btn secondary small" id="enableNotifications">تفعيل التنبيهات 🔔</button></div></header>
@@ -141,7 +148,14 @@ html[lang="ar"] .dhikr-copy{
 <nav class="nav" id="nav"><button class="active" data-view="tasksView">✦ المهام</button><button data-view="reviewView">◷ المراجعة والتركيز</button><button data-view="remindersView">🔔 التذكيرات</button><button data-view="prayerView">🕌 مواقيت الصلاة</button><button data-view="dhikrView">🌱 حديقة الأذكار</button></nav>
 <section class="view active" id="tasksView"><div class="main"><section class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مهامي</h3></div><button class="btn" id="add">＋ إضافة مهمة</button></div><div class="filters" id="filters"><button class="chip active" data-filter="all">الكل</button><button class="chip" data-filter="active">غير مكتملة</button><button class="chip" data-filter="done">مكتملة</button><button class="chip" data-filter="today">اليوم</button></div><div id="tasks"></div></section>
 <aside class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>نظرة عامة</h3></div></div><div class="ring-wrap"><div class="ring" id="ring"><strong id="percent">0%</strong></div><div class="ring-copy"><b>تقدمك اليوم</b><p id="progressText">كل مهمة تنجزها تقرّبك من هدفك.</p></div></div><div class="sidebox"><h4>تقدمك حسب المجال</h4><div id="categories"></div></div><div class="sidebox tip"><h4>تذكير لك</h4><p class="note">لا تملأ يومك بعشر مهام كبيرة. اختر 3 أولويات حقيقية، وابدأ بالأهم قبل أن تفتح وسائل التواصل.</p></div><button class="btn secondary" style="width:100%" id="clearDone">حذف المهام المكتملة</button></aside></div></section>
-<section class="panel" style="margin-top:14px"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>تقرير إنجازك 📊</h3></div><span class="tag">اليوم · آخر 7 أيام</span></div><div class="garden-stats"><div class="garden-stat"><b id="reportTodayDone">0</b><span>مهام أنجزتها اليوم</span></div><div class="garden-stat"><b id="reportWeekDone">0</b><span>مهام هذا الأسبوع</span></div><div class="garden-stat"><b id="reportTodayRate">0%</b><span>نسبة إنجاز اليوم</span></div></div><div class="sidebox"><h4>ملخص الأيام السبعة</h4><div id="weeklyReport"></div></div><div class="sidebox tip"><h4>ماذا يمكن تحسينه غداً؟</h4><p class="note" id="tomorrowAdvice">ستظهر اقتراحات عملية بناءً على مواعيدك ومهامك.</p></div><p class="help">يُحتسب الإنجاز من تاريخ إكمال المهمة. المهام القديمة التي لم يكن لها تاريخ إكمال لن تدخل في سجل الأيام السابقة.</p></section><section class="view" id="reviewView"><div class="review-layout"><section class="panel timer-panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مساحة المراجعة العميقة</h3></div></div><div class="timer-modes"><button class="chip active" data-mode="focus">تركيز</button><button class="chip" data-mode="short">استراحة قصيرة</button><button class="chip" data-mode="long">استراحة طويلة</button></div><div class="timer-ring" id="timerRing"><div class="timer-inner"><div class="timer-label" id="timerLabel">وقت التركيز</div><div class="timer" id="timer">25:00</div><div class="timer-label" id="timerHint">جلسة واحدة تصنع فرقاً</div></div></div><div class="timer-actions"><button class="btn" id="startTimer">ابدأ التركيز</button><button class="btn secondary" id="resetTimer">إعادة ضبط</button></div><div class="timer-settings"><span>مدة التركيز</span><input id="focusMinutes" type="number" min="1" max="180" value="25"><span>دقيقة</span></div><p class="help">اختر مهمة من القائمة المجاورة لربط جلسة المراجعة بها. المؤقت يستمر بدقة حتى لو انتقلت إلى تبويب آخر داخل الموقع.</p></section><aside class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>ماذا ستراجع الآن؟</h3></div></div><div class="review-list" id="reviewTasks"></div><div class="sidebox tip" style="margin-top:14px"><h4>طريقة المراجعة</h4><p class="note">ابدأ بجلسة تركيز، أبعد المشتتات، ثم خذ استراحة قصيرة. كرر الدورة، وسجّل إنجازك بعد الانتهاء.</p></div></aside></div></section>
+<section class="panel" style="margin-top:14px"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>تقرير إنجازك 📊</h3></div><span class="tag">اليوم · آخر 7 أيام</span></div><div class="garden-stats"><div class="garden-stat"><b id="reportTodayDone">0</b><span>مهام أنجزتها اليوم</span></div><div class="garden-stat"><b id="reportWeekDone">0</b><span>مهام هذا الأسبوع</span></div><div class="garden-stat"><b id="reportTodayRate">0%</b><span>نسبة إنجاز اليوم</span></div></div><div class="sidebox"><h4>ملخص الأيام السبعة</h4><div id="weeklyReport"></div></div><div class="sidebox tip"><h4>ماذا يمكن تحسينه غداً؟</h4><p class="note" id="tomorrowAdvice">ستظهر اقتراحات عملية بناءً على مواعيدك ومهامك.</p></div><p class="help">يُحتسب الإنجاز من تاريخ إكمال المهمة. المهام القديمة التي لم يكن لها تاريخ إكمال لن تدخل في سجل الأيام السابقة.</p></section><section class="view" id="reviewView"><div class="review-layout"><section class="panel timer-panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مساحة المراجعة العميقة</h3></div></div><div class="timer-modes"><button class="chip active" data-mode="focus">تركيز</button><button class="chip" data-mode="short">استراحة قصيرة</button><button class="chip" data-mode="long">استراحة طويلة</button></div><div class="timer-ring" id="timerRing"><div class="timer-inner"><div class="timer-label" id="timerLabel">وقت التركيز</div><div class="timer" id="timer">25:00</div><div class="timer-label" id="timerHint">جلسة واحدة تصنع فرقاً</div></div></div><div class="timer-actions"><button class="btn" id="startTimer">ابدأ التركيز</button><button class="btn secondary" id="resetTimer">إعادة ضبط</button></div><div class="timer-settings"><span>مدة التركيز</span><input id="focusMinutes" type="number" min="1" max="180" value="25"><span>دقيقة</span></div><p class="help">اختر مهمة من القائمة المجاورة لربط جلسة المراجعة بها. المؤقت يستمر بدقة حتى لو انتقلت إلى تبويب آخر داخل الموقع.</p>
+<div class="yt-study-box">
+ <div class="yt-study-head"><span>▶</span><div><b>فيديو للمراجعة</b><small>افتح شرحاً من يوتيوب دون مغادرة مساحة التركيز</small></div></div>
+ <div class="yt-link-row"><input id="ytVideoUrl" type="url" inputmode="url" placeholder="ألصق رابط فيديو YouTube هنا" aria-label="رابط فيديو يوتيوب"><button class="btn small" id="ytLoadBtn" type="button">تشغيل</button></div>
+ <p class="help yt-help" id="ytVideoStatus">يدعم روابط YouTube العادية و youtu.be و Shorts.</p>
+ <div class="yt-player-wrap" id="ytPlayerWrap" hidden><iframe id="ytPlayer" title="فيديو المراجعة من YouTube" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</div>
+</section><aside class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>ماذا ستراجع الآن؟</h3></div></div><div class="review-list" id="reviewTasks"></div><div class="sidebox tip" style="margin-top:14px"><h4>طريقة المراجعة</h4><p class="note">ابدأ بجلسة تركيز، أبعد المشتتات، ثم خذ استراحة قصيرة. كرر الدورة، وسجّل إنجازك بعد الانتهاء.</p></div></aside></div></section>
 <section class="view" id="remindersView"><div class="main"><section class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مركز التذكيرات والتنبيهات</h3></div><button class="btn small" id="askPermission">السماح بالإشعارات</button></div><div class="notice-status" id="notificationStatus">تحقق من حالة الإشعارات...</div><p class="help">يمكنك ضبط موعد لكل مهمة من نموذج الإضافة. سيعرض الموقع تنبيهاً داخل الصفحة ويرسل إشعار المتصفح عندما يكون الموقع مفتوحاً. قد يمنع المتصفح أو نظام الهاتف الإشعارات إذا كان الموقع مغلقاً أو لم تسمح بها.</p><div id="reminderList"></div></section><aside class="panel"><h3>إعدادات التنبيه</h3><div class="sidebox" style="margin-top:13px"><h4>التوقيت المحلي</h4><p class="note" id="timezone">يتم استخدام توقيت جهازك تلقائياً.</p></div><div class="sidebox"><h4>ملاحظة مهمة</h4><p class="note">لا نستخدم توقيتاً ثابتاً مثل توقيت الصين أو ألمانيا. يعتمد الموقع على ساعة جهازك ومنطقته الزمنية، ويتكيف معها تلقائياً عند السفر.</p></div><button class="btn secondary" id="testNotification" style="width:100%">إرسال إشعار تجريبي</button></aside></div></section>
 
 <section class="view" id="prayerView">
@@ -399,7 +413,33 @@ installButton.onclick=async()=>{
 };
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>console.log('TaskFlow offline support ready')).catch(err=>console.warn('Service worker:',err)))}
 
-</script>
+
+(function(){
+ const input=document.getElementById('ytVideoUrl'),button=document.getElementById('ytLoadBtn'),wrap=document.getElementById('ytPlayerWrap'),frame=document.getElementById('ytPlayer'),status=document.getElementById('ytVideoStatus');
+ if(!input||!button||!frame)return;
+ function videoId(raw){
+  try{
+   const u=new URL(raw.trim());
+   let id='';
+   if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be')) id=u.pathname.split('/').filter(Boolean)[0]||'';
+   else if(/(^|\\.)youtube\\.com$/i.test(u.hostname)||/youtube-nocookie\\.com$/i.test(u.hostname)){
+    if(u.pathname==='/watch')id=u.searchParams.get('v')||'';
+    else if(/^\\/(embed|shorts|live)\\//.test(u.pathname))id=u.pathname.split('/')[2]||'';
+   }
+   return /^[a-zA-Z0-9_-]{11}$/.test(id)?id:null;
+  }catch(e){return null}
+ }
+ function load(){
+  const id=videoId(input.value);
+  if(!id){status.textContent='الرابط غير صالح. انسخ رابط فيديو YouTube والصقه هنا.';status.style.color='var(--red)';return}
+  frame.src='https://www.youtube-nocookie.com/embed/'+id;
+  wrap.hidden=false;status.textContent='تم تحميل الفيديو. يمكنك تشغيله هنا.';status.style.color='var(--lime)';
+  try{localStorage.setItem('adel-taskflow-youtube-url',input.value.trim())}catch(e){}
+ }
+ button.addEventListener('click',load);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')load()});
+ try{const saved=localStorage.getItem('adel-taskflow-youtube-url');if(saved)input.value=saved}catch(e){}
+})();</script>
 <style>
 .task-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:9px}
 .task-controls .btn{font-size:11px;padding:6px 9px}
