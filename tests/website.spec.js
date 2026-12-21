@@ -44,7 +44,7 @@ test('task creation, completion review, progress, and persistence work', async (
   await page.locator('#taskForm button[type="submit"]').click();
   const task = page.locator('.task').filter({ hasText: 'Playwright test task' });
   await expect(task).toBeVisible();
-  await task.locator('[data-check]').check();
+  await task.locator('[data-check]').click();
   await expect(page.locator('#completionDialog')).toBeVisible();
   await page.locator('#completionRange').evaluate(el => { el.value = '100'; el.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.locator('#completionForm button[type="submit"]').click();
