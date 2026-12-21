@@ -354,6 +354,7 @@ function renderGarden(){
  const palms=Math.min(100,tas),shrubs=Math.min(90,Math.floor(ist/2)),flowers=Math.min(120,Math.floor(ist/3)+Math.floor(other/2));
  const plants=palms+shrubs+flowers,percent=Math.min(100,Math.round(all/500*100));
  const waterLevel=Math.max(0,Math.min(1,(all-8)/42));
+ if($('dhikrView').classList.contains('active')){
  let scene='<defs>'+
  '<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#56a8bd"/><stop offset=".58" stop-color="#b8d9cf"/><stop offset="1" stop-color="#f4d5a5"/></linearGradient>'+
  '<radialGradient id="sunGlow"><stop stop-color="#fff5c5" stop-opacity=".95"/><stop offset=".45" stop-color="#fff1bf" stop-opacity=".28"/><stop offset="1" stop-color="#fff1bf" stop-opacity="0"/></radialGradient>'+
@@ -399,7 +400,7 @@ function renderGarden(){
  // Desert cactus silhouettes and tiny distant succulents remain visible at the oasis edge.
  scene+='<g fill="#55934b" stroke="#9bc96a" stroke-width="2"><path d="M125 420Q119 368 125 326Q132 310 139 327L141 363Q160 340 168 355Q172 373 144 380L145 420Z"/><path d="M190 425Q186 399 190 379Q198 369 204 381L205 398Q220 384 227 396Q230 407 207 411L208 425Z"/></g>';
  // Dhikr-driven plants grow into the scene; count is capped to keep mobile rendering smooth.
- const plantSpots=[];for(let i=0;i<Math.min(220,shrubs+palms+flowers);i++){const x=35+(i*67)%830,y=425+((i*29)%75);plantSpots.push([x,y,i])}
+ const plantSpots=[];for(let i=0;i<Math.max(1,Math.min(310,shrubs+palms+flowers));i++){const x=35+(i*67)%830,y=425+((i*29)%75);plantSpots.push([x,y,i])}
  for(let i=0;i<shrubs;i++){const p=plantSpots[i];const x=p[0],y=p[1];scene+='<g class="aerial-plant" transform="translate('+x+' '+y+')"><ellipse cy="2" rx="12" ry="5" fill="#173c2b" opacity=".3"/><circle cx="-7" cy="-7" r="8" fill="#5b9b50"/><circle cx="2" cy="-12" r="10" fill="#8fc56a"/><circle cx="10" cy="-5" r="7" fill="#477e43"/></g>'}
  for(let i=0;i<palms;i++){const p=plantSpots[(shrubs+i)%plantSpots.length],x=p[0],y=p[1],s=.45+(i%4)*.1;scene+='<g class="aerial-plant" transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0Q-2 -24 0 -43" stroke="#95623b" stroke-width="5" fill="none"/><g fill="#478a48" stroke="#9bc76a" stroke-width="1.5"><path d="M0 -42Q-35 -75 -45 -54Q-20 -57 0 -40Q-18 -81 -5 -84Q7 -66 2 -40Q28 -80 43 -65Q23 -48 2 -39Q50 -51 52 -31Q23 -35 0 -40Z"/></g></g>'}
  for(let i=0;i<flowers;i++){const p=plantSpots[(shrubs+palms+i)%plantSpots.length],x=p[0],y=p[1],c=['#f5a6d2','#fff0bb','#e7c8ff','#ff8e9e'][i%4];scene+='<g class="aerial-plant" transform="translate('+x+' '+y+')"><path d="M0 0v-13" stroke="#477c43" stroke-width="2"/><g fill="'+c+'"><circle cy="-17" r="5"/><circle cx="-6" cy="-13" r="5"/><circle cx="6" cy="-13" r="5"/><circle cy="-9" r="5"/></g><circle cy="-13" r="2.5" fill="#ffe08a"/></g>'}
@@ -408,6 +409,8 @@ function renderGarden(){
  scene+='<g fill="none" stroke="#e9fff0" stroke-width="2" opacity=".75"><path d="M20 50V20H52M848 20H880V52M20 468V500H52M848 500H880V468"/><circle cx="450" cy="260" r="14" stroke-dasharray="3 5"/></g>'+
  '<g fill="#f4fff5" font-family="Arial,sans-serif" opacity=".9"><text x="35" y="43" font-size="13" font-weight="700">ADEL • DREAM GARDEN</text><text x="865" y="43" text-anchor="end" font-size="11">● LIVE</text><text x="865" y="482" text-anchor="end" font-size="10">'+palms+' PALMS · '+plants+' PLANTS</text></g>';
  $('gardenSvg').setAttribute('viewBox','0 0 900 520');$('gardenSvg').innerHTML=scene;
+ }
+
  $('totalDhikr').textContent=all.toLocaleString('ar');$('todayDhikr').textContent=dhikrToday().toLocaleString('ar');$('gardenPlants').textContent=plants.toLocaleString('ar');
  $('gardenPercent').textContent=percent+'%';$('gardenProgress').style.width=percent+'%';
  $('gardenLevel').textContent=all===0?'أرض تنتظر ذكرك':all<100?'بداية الواحة':all<500?'واحة تتوسع':'واحة عامرة';
