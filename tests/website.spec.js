@@ -104,6 +104,29 @@ test('Adhkar counters update and survive a refresh', async ({ page }) => {
   await expect(page.locator('.dhikr-card').filter({ hasText: 'الاستغفار' }).locator('.dhikr-count')).toHaveText('3');
 });
 
+test('Adhkar garden renders lazily and handles maximum plant counts', async ({ browser }) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    const now = new Date();
+    const date = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    localStorage.setItem('adel-taskflow-dhikr-garden-v1', JSON.stringify({
+      total: { istighfar: 180, tasbih: 100, tahmid: 100 },
+      daily: {},
+      date
+    }));
+  });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('./');
+  await expect(page.locator('#gardenSvg')).toBeEmpty();
+  await page.locator('#nav [data-view="dhikrView"]').click();
+  await expect(page.locator('#gardenPlants')).toHaveText('300');
+  await expect(page.locator('#gardenSvg circle').first()).toBeVisible();
+  expect(errors).toEqual([]);
+  await context.close();
+});
+
 test('mobile widths do not introduce horizontal page overflow', async ({ page }) => {
   for (const width of [320, 375, 390, 414, 768, 1024]) {
     await page.setViewportSize({ width, height: 900 });
