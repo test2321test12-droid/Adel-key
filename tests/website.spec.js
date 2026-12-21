@@ -16,9 +16,11 @@ test('application starts without uncaught JavaScript errors', async ({ page }) =
 
 test('capture mobile visual evidence for dashboard and Adhkar', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: testInfo.outputPath('home-390.png'), fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('home-390.png'), fullPage: false });
   await page.locator('#nav [data-view="dhikrView"]').click();
-  await page.screenshot({ path: testInfo.outputPath('adhkar-390.png'), fullPage: true });
+  await page.locator('#dhikrView').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: testInfo.outputPath('adhkar-390.png'), fullPage: false });
 });
 
 test('keyboard skip link moves focus to the main content', async ({ page }) => {
