@@ -194,7 +194,7 @@ html[lang="ar"] .dhikr-copy{
 <footer>✦ Adel TaskFlow · بياناتك محفوظة على هذا المتصفح فقط</footer></div>
 <dialog id="modal"><form id="taskForm"><h3 id="modalTitle">إضافة مهمة جديدة</h3><input type="hidden" id="taskId"><div class="form-grid"><div class="field full"><label for="title">اسم المهمة</label><input id="title" required maxlength="100" placeholder="مثلاً: مراجعة درس ألماني"></div><div class="field"><label for="category">المجال</label><select id="category"><option>الدراسة</option><option>الألمانية</option><option>الصينية</option><option>الإنجليزية</option><option>القرآن</option><option>الرياضة</option><option>المشاريع</option><option>شخصي</option></select></div><div class="field"><label for="priority">الأولوية</label><select id="priority"><option value="high">عاجلة</option><option value="medium" selected>متوسطة</option><option value="low">منخفضة</option></select></div><div class="field"><label for="duration">المدة المتوقعة (بالساعات)</label><input id="duration" type="number" min="0.25" max="24" step="0.25" value="1"></div><div class="field"><label for="due">موعد المهمة</label><input type="datetime-local" id="due"></div></div><label class="reminder-row"><input type="checkbox" id="remind" checked> ذكّرني عند حلول الموعد</label><p class="help">تُعرض المواعيد حسب التوقيت المحلي لجهازك.</p><div class="modal-actions"><button class="btn" type="submit">حفظ المهمة</button><button class="btn secondary" type="button" id="cancel">إلغاء</button></div></form></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const KEY='adel-taskflow-v2';let tasks=[];try{const raw=localStorage.getItem(KEY),parsed=JSON.parse(raw||'[]');tasks=Array.isArray(parsed)?parsed:[];if(raw&&!Array.isArray(parsed))localStorage.setItem(KEY+'-recovery-backup',raw)}catch(e){tasks=[]}let filter='all',currentView='tasksView',timerMode='focus',timerSeconds=25*60,timerTotal=25*60,timerRunning=false,timerEnd=0,timerInterval=null,selectedTaskId=null,notified=new Set();
+const KEY='adel-taskflow-v2';let tasks=[],rawTasks=null;try{rawTasks=localStorage.getItem(KEY);const parsed=JSON.parse(rawTasks||'[]');tasks=Array.isArray(parsed)?parsed:[];if(rawTasks&&!Array.isArray(parsed))localStorage.setItem(KEY+'-recovery-backup',rawTasks)}catch(e){tasks=[];try{if(rawTasks)localStorage.setItem(KEY+'-recovery-backup',rawTasks)}catch(storageError){console.warn('Task data recovery backup unavailable:',storageError)}}let filter='all',currentView='tasksView',timerMode='focus',timerSeconds=25*60,timerTotal=25*60,timerRunning=false,timerEnd=0,timerInterval=null,selectedTaskId=null,notified=new Set();
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 const dateKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const DAILY_PRAYERS_KEY='adel-taskflow-daily-prayers-v1';
@@ -614,7 +614,7 @@ runTicker();
   });
   if(id==='reviewView'&&typeof renderReview==='function')renderReview();
   if(id==='remindersView'&&typeof renderReminders==='function')renderReminders();
-  if(id==='prayerView'&&typeof loadPrayerTimes==='function'&&!window.__adelPrayerLoaded){window.__adelPrayerLoaded=true;loadPrayerTimes(!!window.prayerCoords).catch(()=>{});}
+  if(id==='prayerView'&&typeof loadPrayerTimes==='function'&&!window.__adelPrayerLoaded){window.__adelPrayerLoaded=true;loadPrayerTimes(!!prayerCoords).catch(()=>{});}
   if(id==='dhikrView'&&typeof renderGarden==='function')renderGarden();
  }
  nav.addEventListener('click',function(event){
