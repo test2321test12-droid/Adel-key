@@ -721,4 +721,43 @@ runTicker();
 .daily-prayer-item.is-done .daily-prayer-name,.daily-prayer-item.is-done .daily-prayer-status{color:#6ee7b7}
 @media(max-width:650px){.daily-prayers-list{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-prayer-item:last-child{grid-column:1/-1}}
 </style>
+
+<script id="nav-view-recovery">
+(function(){
+ const nav=document.getElementById('nav');
+ if(!nav)return;
+ function openView(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  document.querySelectorAll('.view').forEach(view=>{
+   const active=view===target;
+   view.classList.toggle('active',active);
+   view.style.setProperty('display',active?'block':'none','important');
+   view.setAttribute('aria-hidden',active?'false':'true');
+  });
+  nav.querySelectorAll('[data-view]').forEach(button=>{
+   const active=button.dataset.view===id;
+   button.classList.toggle('active',active);
+   button.setAttribute('aria-current',active?'page':'false');
+  });
+  if(id==='reviewView'&&typeof renderReview==='function')renderReview();
+  if(id==='remindersView'&&typeof renderReminders==='function')renderReminders();
+  if(id==='prayerView'&&typeof loadPrayerTimes==='function'&&!window.__adelPrayerLoaded){window.__adelPrayerLoaded=true;loadPrayerTimes(!!window.prayerCoords).catch(()=>{});}
+  if(id==='dhikrView'&&typeof renderGarden==='function')renderGarden();
+ }
+ nav.addEventListener('click',function(event){
+  const button=event.target.closest('[data-view]');
+  if(!button)return;
+  event.preventDefault();
+  openView(button.dataset.view);
+ },true);
+ const initiallyActive=nav.querySelector('[data-view].active');
+ openView(initiallyActive?initiallyActive.dataset.view:'tasksView');
+})();
+</script>
+<style id="nav-view-recovery-style">
+.view.active{display:block!important}
+.view:not(.active){display:none!important}
+#nav [data-view]{cursor:pointer;touch-action:manipulation}
+</style>
 </body></html>
