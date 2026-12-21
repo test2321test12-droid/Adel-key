@@ -146,7 +146,10 @@ html[lang="ar"] .dhikr-copy{
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> YOUR DAILY MOMENTUM</div><h2>كل إنجاز يبدأ <span class="gradient-text">بخطوة.</span></h2><p id="greeting">رتّب يومك، ركّز، واترك إنجازاتك تتحدث.</p></div><div class="hero-art"><span class="star s1">✦</span><span class="star s2">✧</span><div class="planet"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 33.5 27 43l21-24" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 5 38 11 47 10 48 19 55 25 51 33 54 42 46 47 43 56 34 54 26 59 20 52 11 51 10 42 4 35 9 27 7 18 16 15 21 7 29 10Z" stroke="#EDE9FE" stroke-width="2" opacity=".65"/></svg></div></div></section>
 <section class="stats"><div class="stat"><div class="stat-top"><span>إجمالي المهام</span><span class="stat-icon">▤</span></div><b id="total">0</b></div><div class="stat"><div class="stat-top"><span>مكتملة</span><span class="stat-icon">✓</span></div><b id="completed">0</b></div><div class="stat"><div class="stat-top"><span>قيد التنفيذ</span><span class="stat-icon">◷</span></div><b id="active">0</b></div><div class="stat"><div class="stat-top"><span>متأخرة</span><span class="stat-icon">!</span></div><b id="overdue">0</b></div></section>
 <nav class="nav" id="nav"><button class="active" data-view="tasksView">✦ المهام</button><button data-view="reviewView">◷ المراجعة والتركيز</button><button data-view="remindersView">🔔 التذكيرات</button><button data-view="prayerView">🕌 مواقيت الصلاة</button><button data-view="dhikrView">🌱 حديقة الأذكار</button></nav>
-<section class="view active" id="tasksView"><div class="main"><section class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مهامي</h3></div><button class="btn" id="add">＋ إضافة مهمة</button></div><div class="filters" id="filters"><button class="chip active" data-filter="all">الكل</button><button class="chip" data-filter="active">غير مكتملة</button><button class="chip" data-filter="done">مكتملة</button><button class="chip" data-filter="today">اليوم</button></div><div id="tasks"></div></section>
+<section class="view active" id="tasksView"><div class="main"><section class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مهامي</h3></div><button class="btn" id="add">＋ إضافة مهمة</button></div><section class="daily-prayers" aria-label="الصلوات الخمس اليومية">
+ <div class="daily-prayers-head"><div><span class="daily-prayers-icon">🕌</span><div><h4>الصلوات الخمس</h4><p>ثابتة في جدولك اليومي — جدّد إنجازها كل يوم</p></div></div><strong id="prayerDailyProgress">0 / 5</strong></div>
+ <div class="daily-prayers-list" id="dailyPrayerTasks"></div>
+</section><div class="filters" id="filters"><button class="chip active" data-filter="all">الكل</button><button class="chip" data-filter="active">غير مكتملة</button><button class="chip" data-filter="done">مكتملة</button><button class="chip" data-filter="today">اليوم</button></div><div id="tasks"></div></section>
 <aside class="panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>نظرة عامة</h3></div></div><div class="ring-wrap"><div class="ring" id="ring"><strong id="percent">0%</strong></div><div class="ring-copy"><b>تقدمك اليوم</b><p id="progressText">كل مهمة تنجزها تقرّبك من هدفك.</p></div></div><div class="sidebox"><h4>تقدمك حسب المجال</h4><div id="categories"></div></div><div class="sidebox tip"><h4>تذكير لك</h4><p class="note">لا تملأ يومك بعشر مهام كبيرة. اختر 3 أولويات حقيقية، وابدأ بالأهم قبل أن تفتح وسائل التواصل.</p></div><button class="btn secondary" style="width:100%" id="clearDone">حذف المهام المكتملة</button></aside></div></section>
 <section class="panel" style="margin-top:14px"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>تقرير إنجازك 📊</h3></div><span class="tag">اليوم · آخر 7 أيام</span></div><div class="garden-stats"><div class="garden-stat"><b id="reportTodayDone">0</b><span>مهام أنجزتها اليوم</span></div><div class="garden-stat"><b id="reportWeekDone">0</b><span>مهام هذا الأسبوع</span></div><div class="garden-stat"><b id="reportTodayRate">0%</b><span>نسبة إنجاز اليوم</span></div></div><div class="sidebox"><h4>ملخص الأيام السبعة</h4><div id="weeklyReport"></div></div><div class="sidebox tip"><h4>ماذا يمكن تحسينه غداً؟</h4><p class="note" id="tomorrowAdvice">ستظهر اقتراحات عملية بناءً على مواعيدك ومهامك.</p></div><p class="help">يُحتسب الإنجاز من تاريخ إكمال المهمة. المهام القديمة التي لم يكن لها تاريخ إكمال لن تدخل في سجل الأيام السابقة.</p></section><section class="view" id="reviewView"><div class="review-layout"><section class="panel timer-panel"><div class="panel-head"><div class="panel-title"><span class="title-mark"></span><h3>مساحة المراجعة العميقة</h3></div></div><div class="timer-modes"><button class="chip active" data-mode="focus">تركيز</button><button class="chip" data-mode="short">استراحة قصيرة</button><button class="chip" data-mode="long">استراحة طويلة</button></div><div class="timer-ring" id="timerRing"><div class="timer-inner"><div class="timer-label" id="timerLabel">وقت التركيز</div><div class="timer" id="timer">25:00</div><div class="timer-label" id="timerHint">جلسة واحدة تصنع فرقاً</div></div></div><div class="timer-actions"><button class="btn" id="startTimer">ابدأ التركيز</button><button class="btn secondary" id="resetTimer">إعادة ضبط</button></div><div class="timer-settings"><span>مدة التركيز</span><input id="focusMinutes" type="number" min="1" max="180" value="25"><span>دقيقة</span></div><p class="help">اختر مهمة من القائمة المجاورة لربط جلسة المراجعة بها. المؤقت يستمر بدقة حتى لو انتقلت إلى تبويب آخر داخل الموقع.</p>
 <div class="yt-study-box">
@@ -194,6 +197,25 @@ html[lang="ar"] .dhikr-copy{
 const KEY='adel-taskflow-v2';let tasks=[];try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){tasks=[]}let filter='all',currentView='tasksView',timerMode='focus',timerSeconds=25*60,timerTotal=25*60,timerRunning=false,timerEnd=0,timerInterval=null,selectedTaskId=null,notified=new Set();
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 const dateKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const DAILY_PRAYERS_KEY='adel-taskflow-daily-prayers-v1';
+const DAILY_PRAYERS=[['fajr','صلاة الفجر','☀️'],['dhuhr','صلاة الظهر','🌤️'],['asr','صلاة العصر','🌥️'],['maghrib','صلاة المغرب','🌇'],['isha','صلاة العشاء','🌙']];
+function readDailyPrayers(){try{const saved=JSON.parse(localStorage.getItem(DAILY_PRAYERS_KEY)||'{}');return saved.date===dateKey()?saved:{date:dateKey(),completed:{}}}catch(e){return {date:dateKey(),completed:{}}}}
+let dailyPrayerState=readDailyPrayers();
+function renderDailyPrayers(){
+ if(dailyPrayerState.date!==dateKey())dailyPrayerState={date:dateKey(),completed:{}};
+ const completed=dailyPrayerState.completed||{};
+ const count=DAILY_PRAYERS.filter(p=>completed[p[0]]).length;
+ $('prayerDailyProgress').textContent=count+' / 5';
+ $('dailyPrayerTasks').innerHTML=DAILY_PRAYERS.map(p=>'<label class="daily-prayer-item '+(completed[p[0]]?'is-done':'')+'"><input type="checkbox" data-daily-prayer="'+p[0]+'" '+(completed[p[0]]?'checked':'')+'><span class="daily-prayer-emoji">'+p[2]+'</span><span class="daily-prayer-name">'+p[1]+'</span><span class="daily-prayer-status">'+(completed[p[0]]?'تمت ✓':'لم تُسجّل بعد')+'</span></label>').join('');
+}
+$('dailyPrayerTasks').addEventListener('change',e=>{
+ const input=e.target.closest('[data-daily-prayer]');if(!input)return;
+ if(dailyPrayerState.date!==dateKey())dailyPrayerState={date:dateKey(),completed:{}};
+ dailyPrayerState.completed[input.dataset.dailyPrayer]=input.checked;
+ localStorage.setItem(DAILY_PRAYERS_KEY,JSON.stringify(dailyPrayerState));
+ renderDailyPrayers();
+});
+
 const localDateTime=d=>new Date(d).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
 const durationLabel=m=>{const h=(Number(m)||60)/60;return Number.isInteger(h)?h+' ساعة':h.toLocaleString('ar',{maximumFractionDigits:2})+' ساعة'};
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -223,7 +245,7 @@ function renderProgressReport(){
  const advice=overdue?'لديك '+overdue+' مهمة تجاوزت موعدها. غداً راجع مواعيدها أولاً، وأعد جدولة ما لا يزال مهماً بدلاً من تركها متراكمة.':noDue?'لديك '+noDue+' مهام بلا موعد. اختر أهم 3 منها وحدد لها أوقاتاً واقعية غداً.':open?'لديك '+open+' مهام مفتوحة. ابدأ غداً بمهمة واحدة ذات أولوية قبل فتح وسائل التواصل.':'أحسنت! لا توجد مهام متأخرة أو مفتوحة. ضع 3 أولويات واضحة لليوم القادم.';
  $('tomorrowAdvice').textContent=advice;
 }
-function render(){renderProgressReport();const done=tasks.filter(t=>t.done).length,active=tasks.length-done,over=tasks.filter(t=>!t.done&&t.dueAt&&new Date(t.dueAt).getTime()<Date.now()).length,p=tasks.length?Math.round(done/tasks.length*100):0;$('total').textContent=tasks.length;$('completed').textContent=done;$('active').textContent=active;$('overdue').textContent=over;$('percent').textContent=p+'%';$('ring').style.setProperty('--progress',p+'%');$('progressText').textContent=tasks.length?'أنجزت '+done+' من '+tasks.length+' مهمة حتى الآن.':'كل مهمة تنجزها تقرّبك من هدفك.';
+function render(){renderDailyPrayers();renderProgressReport();const done=tasks.filter(t=>t.done).length,active=tasks.length-done,over=tasks.filter(t=>!t.done&&t.dueAt&&new Date(t.dueAt).getTime()<Date.now()).length,p=tasks.length?Math.round(done/tasks.length*100):0;$('total').textContent=tasks.length;$('completed').textContent=done;$('active').textContent=active;$('overdue').textContent=over;$('percent').textContent=p+'%';$('ring').style.setProperty('--progress',p+'%');$('progressText').textContent=tasks.length?'أنجزت '+done+' من '+tasks.length+' مهمة حتى الآن.':'كل مهمة تنجزها تقرّبك من هدفك.';
 const shown=tasks.filter(t=>filter==='all'||(filter==='active'&&!t.done)||(filter==='done'&&t.done)||(filter==='today'&&!t.done&&t.dueAt&&new Date(t.dueAt).toDateString()===new Date().toDateString())).sort((a,b)=>Number(a.done)-Number(b.done)||(a.dueAt||'9999').localeCompare(b.dueAt||'9999'));
 $('tasks').innerHTML=shown.length?shown.map(t=>taskMarkup(t,true)).join(''):'<div class="empty"><span class="empty-icon">✧</span>لا توجد مهام هنا بعد.<br>أضف أول مهمة وابدأ الإنجاز!</div>';
 document.querySelectorAll('[data-check]').forEach(e=>e.onchange=()=>{const t=tasks.find(x=>x.id===e.dataset.check);if(t){t.done=e.checked;t.completedAt=e.checked?new Date().toISOString():null;save();toast(t.done?'أحسنت! أنجزت مهمة جديدة ✨':'تم تحديث المهمة')}});
@@ -681,4 +703,22 @@ runTicker();
 }
 </style>
 
+<style id="daily-prayers-style">
+.daily-prayers{margin:0 0 18px;padding:16px;border:1px solid rgba(167,139,250,.25);border-radius:18px;background:linear-gradient(135deg,rgba(139,92,246,.10),rgba(14,165,233,.06))}
+.daily-prayers-head,.daily-prayers-head>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.daily-prayers-head>div{justify-content:flex-start}
+.daily-prayers-icon{font-size:25px}
+.daily-prayers-head h4{margin:0;font-size:15px;color:var(--text)}
+.daily-prayers-head p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.daily-prayers-head>strong{font-size:14px;color:#a78bfa;white-space:nowrap}
+.daily-prayers-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.daily-prayer-item{display:flex;min-width:0;align-items:center;gap:6px;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:rgba(15,23,42,.24);cursor:pointer;flex-wrap:wrap}
+.daily-prayer-item input{accent-color:#a78bfa;width:16px;height:16px;margin:0;flex:0 0 auto}
+.daily-prayer-emoji{font-size:15px}
+.daily-prayer-name{font-size:12px;font-weight:700;min-width:0}
+.daily-prayer-status{width:100%;font-size:10px;color:var(--muted);padding-inline-start:22px}
+.daily-prayer-item.is-done{border-color:rgba(52,211,153,.4);background:rgba(16,185,129,.08)}
+.daily-prayer-item.is-done .daily-prayer-name,.daily-prayer-item.is-done .daily-prayer-status{color:#6ee7b7}
+@media(max-width:650px){.daily-prayers-list{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-prayer-item:last-child{grid-column:1/-1}}
+</style>
 </body></html>
