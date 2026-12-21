@@ -127,6 +127,15 @@ test('Adhkar garden renders lazily and handles maximum plant counts', async ({ b
   await context.close();
 });
 
+test('reduced-motion preference disables animated SVG particles', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('./');
+  await page.locator('#nav [data-view="dhikrView"]').click();
+  await expect(page.locator('#gardenSvg animate')).toHaveCount(0);
+  await context.close();
+});
+
 test('mobile widths do not introduce horizontal page overflow', async ({ page }) => {
   for (const width of [320, 375, 390, 414, 768, 1024]) {
     await page.setViewportSize({ width, height: 900 });
