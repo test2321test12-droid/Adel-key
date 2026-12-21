@@ -21,6 +21,13 @@ test('capture mobile visual evidence for dashboard and Adhkar', async ({ page },
   await page.screenshot({ path: testInfo.outputPath('adhkar-390.png'), fullPage: true });
 });
 
+test('keyboard skip link moves focus to the main content', async ({ page }) => {
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip-link')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main-content')).toBeFocused();
+});
+
 test('all primary navigation sections open and remain selectable', async ({ page }) => {
   for (const view of ['tasksView', 'reviewView', 'remindersView', 'prayerView', 'dhikrView']) {
     await page.locator(`#nav [data-view="${view}"]`).click();
