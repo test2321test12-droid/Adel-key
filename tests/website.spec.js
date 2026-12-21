@@ -14,6 +14,13 @@ test('application starts without uncaught JavaScript errors', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
+test('capture mobile visual evidence for dashboard and Adhkar', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: testInfo.outputPath('home-390.png'), fullPage: true });
+  await page.locator('#nav [data-view="dhikrView"]').click();
+  await page.screenshot({ path: testInfo.outputPath('adhkar-390.png'), fullPage: true });
+});
+
 test('all primary navigation sections open and remain selectable', async ({ page }) => {
   for (const view of ['tasksView', 'reviewView', 'remindersView', 'prayerView', 'dhikrView']) {
     await page.locator(`#nav [data-view="${view}"]`).click();
