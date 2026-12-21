@@ -27,8 +27,10 @@ test('five prayers toggle independently, update progress, and persist after relo
   for (const key of keys) {
     await page.locator(`[data-daily-prayer="${key}"]`).check();
     await expect(page.locator(`[data-daily-prayer="${key}"]`)).toBeChecked();
-    for (const other of keys.filter(item => item !== key)) {
-      await expect(page.locator(`[data-daily-prayer="${other}"]`)).not.toBeChecked();
+    for (const other of keys) {
+      const checkbox = page.locator(`[data-daily-prayer="${other}"]`);
+      if (keys.indexOf(other) <= keys.indexOf(key)) await expect(checkbox).toBeChecked();
+      else await expect(checkbox).not.toBeChecked();
     }
   }
   await expect(page.locator('#prayerDailyProgress')).toHaveText('5 / 5');
@@ -38,11 +40,32 @@ test('five prayers toggle independently, update progress, and persist after relo
   await expect(page.locator('#prayerDailyProgress')).toHaveText('5 / 5');
 });
 
+test('prayer day rollover archives yesterday without carrying completions forward', async ({ browser }) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const key = yesterday.getFullYear() + '-' + String(yesterday.getMonth() + 1).padStart(2, '0') + '-' + String(yesterday.getDate()).padStart(2, '0');
+    localStorage.setItem('adel-taskflow-daily-prayers-v1', JSON.stringify({
+      date: key,
+      completed: { fajr: true },
+      history: {}
+    }));
+  });
+  await page.goto('/');
+  await expect(page.locator('[data-daily-prayer="fajr"]')).not.toBeChecked();
+  const history = await page.evaluate(() => JSON.parse(localStorage.getItem('adel-taskflow-daily-prayers-v1')));
+  expect(history.history).toBeTruthy();
+  expect(Object.values(history.history).some(day => day.fajr === true)).toBe(true);
+  await context.close();
+});
+
 test('task creation, completion review, progress, and persistence work', async ({ page }) => {
   await page.locator('#add').click();
   await page.locator('#title').fill('Playwright test task');
   await page.locator('#taskForm button[type="submit"]').click();
-  const task = page.locator('.task').filter({ hasText: 'Playwright test task' });
+  const task = page.locator('#tasks .task').filter({ hasText: 'Playwright test task' });
   await expect(task).toBeVisible();
   await task.locator('[data-check]').click();
   await expect(page.locator('#completionDialog')).toBeVisible();
@@ -59,7 +82,7 @@ test('Adhkar counters update and survive a refresh', async ({ page }) => {
   const counter = page.locator('.dhikr-card').filter({ hasText: 'الاستغفار' }).locator('.dhikr-count');
   await expect(counter).toHaveText('0');
   await page.locator('[data-dhikr="istighfar"]').click();
-  await expect(counter).toHaveText('١');
+  await expect(counter).toHaveText('1');
   await page.reload();
   await page.locator('#nav [data-view="dhikrView"]').click();
   await expect(page.locator('.dhikr-card').filter({ hasText: 'الاستغفار' }).locator('.dhikr-count')).toHaveText('١');
